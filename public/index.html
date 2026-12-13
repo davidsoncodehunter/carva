@@ -2,92 +2,318 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CarVa · Comprar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CarVa · YouTube, filmes e séries na tela do seu carro</title>
+<meta name="description" content="Instale o CarVa no seu Android e assista YouTube, filmes, séries e canais na central do carro. 3 dias grátis.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="CarVa · a tela do seu carro virou cinema">
+<meta property="og:description" content="YouTube, filmes e séries na central do carro. Teste 3 dias grátis.">
+<meta property="og:image" content="/img/central-menu.webp">
+<link rel="icon" href="/img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--fundo:#0B0B0F;--card:#16161D;--txt:#F4F4F6;--apagado:#8E8EA0;--vermelho:#FF1E3C;--verde:#4ADE80}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:var(--fundo);color:var(--txt);
-       font-family:-apple-system,"SF Pro Display","Segoe UI",sans-serif;display:flex;justify-content:center}
-  main{width:100%;max-width:440px;padding:40px 22px 60px}
-  .marca{font-weight:800;font-size:30px;letter-spacing:-.5px}
-  .marca b{color:var(--vermelho)}
-  .aviso{display:inline-block;margin-top:10px;font-size:12px;color:#FBBF24;border:1px solid #6B5310;
-         border-radius:99px;padding:4px 10px}
-  h1{font-size:26px;line-height:1.15;margin:26px 0 8px}
-  p{color:var(--apagado);line-height:1.5;margin:0}
-  label{display:block;margin-top:28px;font-size:13px;color:var(--apagado)}
-  input{width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #2A2A33;background:var(--card);
-        color:var(--txt);font:700 26px ui-monospace,Menlo,monospace;letter-spacing:2px;text-align:center}
-  .planos{display:grid;gap:12px;margin-top:22px}
-  .plano{display:flex;justify-content:space-between;align-items:center;padding:18px;border-radius:16px;
-         background:var(--card);border:2px solid transparent;cursor:pointer}
-  .plano.on{border-color:var(--vermelho)}
-  .plano small{display:block;color:var(--apagado);margin-top:3px}
-  .preco{font-weight:800;font-size:20px}
-  button{width:100%;margin-top:24px;padding:18px;border:0;border-radius:16px;background:var(--vermelho);color:#fff;
-         font-weight:800;font-size:18px;cursor:pointer}
-  button:disabled{opacity:.5}
-  #fim{display:none;text-align:center;margin-top:40px}
-  #fim .ok{font-size:56px;color:var(--verde)}
-  #erro{color:#F87171;margin-top:12px;min-height:20px}
+  :root{
+    --preto:#000; --tinta:#0a0b0f; --vidro:#14161d; --linha:#262a35;
+    --vermelho:#ff0033; --vermelho-sombra:rgba(255,0,51,.45);
+    --texto:#f3f3f5; --cinza:#9aa0ad; --verde:#2fe07a;
+    --display:'Anton', Impact, sans-serif; --corpo:'Manrope', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--preto);color:var(--texto);font-family:var(--corpo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .grao{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---------- topo ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(16px,4vw,40px);background:linear-gradient(#000c,#0000)}
+  .marca{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:26px;letter-spacing:.04em;text-decoration:none}
+  .marca img{width:34px;height:34px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;
+    font:800 17px var(--corpo);color:#fff;background:var(--vermelho);border-radius:999px;padding:16px 28px;
+    box-shadow:0 10px 40px var(--vermelho-sombra);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+  .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 50px var(--vermelho-sombra)}
+  .btn:active{transform:scale(.97)}
+  .btn.peq{padding:10px 18px;font-size:14px;box-shadow:none}
+  .btn.fantasma{background:transparent;border:2px solid var(--linha);box-shadow:none}
+  .btn:disabled{opacity:.45;cursor:default;transform:none}
+
+  /* ---------- herói: estrada à noite + painel ---------- */
+  .heroi{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 16px 40px;overflow:hidden;isolation:isolate}
+  .estrada{position:absolute;inset:0;z-index:-2;background:
+      radial-gradient(120% 70% at 50% 110%, #1a0208 0%, #000 60%)}
+  .luzes{position:absolute;inset:0;z-index:-1;perspective:600px;overflow:hidden}
+  .luzes i{position:absolute;left:50%;top:48%;width:3px;height:90px;border-radius:3px;opacity:0;
+    background:linear-gradient(#fff0,#ffd9a8);transform-origin:top center;animation:passa 2.4s linear infinite}
+  .luzes i.r{background:linear-gradient(#fff0,var(--vermelho))}
+  @keyframes passa{
+    0%{opacity:0;transform:translate(var(--x0),0) rotate(var(--g)) scaleY(.2)}
+    15%{opacity:.9}
+    100%{opacity:0;transform:translate(var(--x1),60vh) rotate(var(--g)) scaleY(2.4)}}
+
+  .titulo{text-align:center;max-width:980px}
+  .selo{display:inline-block;font:800 12px var(--corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho);
+    border:1px solid #ff003355;border-radius:999px;padding:7px 14px;margin-bottom:18px;background:#ff00330d}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,9vw,112px);line-height:.92;letter-spacing:.01em;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--vermelho);text-shadow:0 0 40px var(--vermelho-sombra)}
+  .sub{color:var(--cinza);font-size:clamp(16px,2.2vw,20px);margin:18px auto 26px;max-width:620px;line-height:1.5}
+  .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .miudo{color:var(--cinza);font-size:13px;margin-top:12px}
+
+  /* painel do carro com a central que "pula" */
+  .painel{position:relative;width:min(920px,96vw);margin:46px auto 0;aspect-ratio:16/7}
+  .painel::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-6%;height:58%;border-radius:50% 50% 0 0/80% 80% 0 0;
+    background:linear-gradient(#15171e,#050507 70%);box-shadow:inset 0 2px 0 #2b2f3a}
+  .central{position:absolute;left:50%;bottom:16%;width:62%;aspect-ratio:16/9;translate:-50% 0;
+    border-radius:18px;padding:10px;background:#050608;border:1px solid #2a2e39;
+    box-shadow:0 0 0 6px #0c0d12,0 30px 80px #000,0 0 90px var(--vermelho-sombra);
+    animation:pula 1.1s cubic-bezier(.2,1.5,.4,1) .35s both, respira 5s ease-in-out 1.6s infinite}
+  @keyframes pula{0%{transform:translateY(80px) scale(.6) rotateX(30deg);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes respira{50%{box-shadow:0 0 0 6px #0c0d12,0 30px 80px #000,0 0 140px var(--vermelho-sombra)}}
+  .tela{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:#000}
+  .cena{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+  .cena.on{opacity:1}
+  .cena img{width:100%;height:100%;object-fit:cover}
+  .cena.filme{display:grid;place-items:center;background:
+      radial-gradient(60% 80% at 30% 40%,#ff7a1a55,transparent 60%),
+      radial-gradient(50% 70% at 75% 60%,#3b5bff55,transparent 60%),#07070b}
+  .cena.filme b{font:400 clamp(18px,3vw,30px) var(--display);letter-spacing:.06em}
+  .barra{position:absolute;left:6%;right:6%;bottom:8%;height:4px;border-radius:4px;background:#ffffff22}
+  .barra::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--vermelho);border-radius:4px;animation:toca 4s linear infinite}
+  @keyframes toca{to{width:100%}}
+  .dedo{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #fff;opacity:0;pointer-events:none;
+    left:36%;top:46%;animation:toque 4.8s ease-in-out 2s infinite}
+  @keyframes toque{0%,55%{opacity:0;transform:scale(1.6)}62%{opacity:.9;transform:scale(1)}72%{opacity:0;transform:scale(.7)}100%{opacity:0}}
+  .volante{position:absolute;left:4%;bottom:-2%;width:26%;aspect-ratio:1;border-radius:50%;
+    border:16px solid #0d0e13;box-shadow:inset 0 0 0 2px #23262f,0 0 0 2px #23262f}
+
+  /* ---------- seções ---------- */
+  section{padding:clamp(70px,10vw,120px) clamp(16px,5vw,48px);max-width:1120px;margin:0 auto}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,6vw,64px);line-height:.95;text-transform:uppercase;margin-bottom:28px}
+  h2 em{font-style:normal;color:var(--vermelho)}
+  .revela{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .revela.vis{opacity:1;transform:none}
+
+  .faixa{border-block:1px solid var(--linha);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--tinta)}
+  .faixa div{display:inline-block;animation:rola 26s linear infinite;font:400 26px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#cfd2da}
+  .faixa span{color:var(--vermelho);margin:0 22px}
+  @keyframes rola{to{transform:translateX(-50%)}}
+
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:p}
+  .passo{position:relative;background:var(--vidro);border:1px solid var(--linha);border-radius:22px;padding:26px 24px 28px}
+  .passo::before{counter-increment:p;content:counter(p);font:400 64px/1 var(--display);color:var(--vermelho);opacity:.9;display:block;margin-bottom:10px}
+  .passo h3{font-size:20px;margin-bottom:8px}
+  .passo p{color:var(--cinza);line-height:1.5}
+
+  .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .lista div{padding:20px;border-radius:18px;background:linear-gradient(160deg,#15171e,#0b0c10);border:1px solid var(--linha);font-weight:600}
+  .lista div b{display:block;font:400 30px var(--display);color:var(--vermelho);margin-bottom:4px}
+
+  /* compra */
+  #comprar{scroll-margin-top:80px}
+  .caixa{background:var(--vidro);border:1px solid var(--linha);border-radius:28px;padding:clamp(22px,4vw,40px);max-width:620px;margin:0 auto;
+    box-shadow:0 30px 100px #000}
+  .aviso{display:inline-block;background:#ffcc0020;color:#ffd84d;border:1px solid #ffcc0055;border-radius:999px;font-size:12px;font-weight:800;padding:6px 12px;margin-bottom:14px}
+  label{display:block;color:var(--cinza);font-size:14px;margin:18px 0 8px}
+  #c{width:100%;font:400 34px var(--display);letter-spacing:.12em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:16px;color:#fff;padding:12px}
+  #c:focus{outline:none;border-color:var(--vermelho)}
+  .planos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 22px}
+  .plano{cursor:pointer;border:2px solid var(--linha);border-radius:18px;padding:18px 14px;text-align:center;background:#000;transition:border-color .2s,transform .2s}
+  .plano:hover{transform:translateY(-2px)}
+  .plano.on{border-color:var(--vermelho);box-shadow:0 0 30px var(--vermelho-sombra)}
+  .plano small{display:block;color:var(--cinza);font-size:13px;font-weight:600}
+  .plano strong{display:block;font:400 clamp(26px,7vw,34px) var(--display);margin:4px 0;white-space:nowrap}
+  #pagar{width:100%}
+  #erro{color:#ff6b81;margin-top:12px;min-height:20px;font-weight:600}
+  #fim{display:none;text-align:center}
+  #fim .ok{font:400 80px/1 var(--display);color:var(--verde)}
+  .dica{color:var(--cinza);font-size:14px;line-height:1.5;margin-top:14px;text-align:center}
+
+  .baixar-box{display:grid;gap:12px;margin-top:8px}
+  .baixar-box ol{color:var(--cinza);line-height:1.7;padding-left:20px}
+
+  details{border-bottom:1px solid var(--linha);padding:18px 0}
+  summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none}
+  summary::after{content:"+";float:right;color:var(--vermelho);font-size:22px}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--cinza);line-height:1.6;margin-top:10px}
+
+  footer{text-align:center;color:#5d6270;font-size:13px;padding:40px 16px 60px;line-height:1.6}
+  .fixo{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;transition:opacity .3s,transform .3s}
+  .fixo.some{opacity:0;transform:translateY(30px);pointer-events:none}
+
+  @media (max-width:640px){
+    .heroi{padding-top:96px}
+    .painel{aspect-ratio:4/3.1;margin-top:30px}
+    .central{width:92%;bottom:22%}
+    .volante{display:none}
+  }
+  .fixo{white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .revela{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<main>
-  <div id="compra">
-    <div class="marca">Car<b>Va</b></div>
-    <span class="aviso" id="avisoTeste" style="display:none">TESTE · nenhum dinheiro é cobrado</span>
-    <h1>YouTube, filmes e séries na tela do carro.</h1>
-    <p>Pague e o CarVa libera sozinho no seu celular.</p>
+<div class="grao" aria-hidden="true"></div>
 
-    <div id="baixar" style="display:none">
-      <a href="/CarVa.apk" style="display:block;margin-top:26px;padding:18px;border-radius:16px;background:#fff;color:#0B0B0F;
-         text-align:center;font-weight:800;font-size:18px;text-decoration:none">Baixar o CarVa (Android)</a>
-      <ol style="color:#D4D4DC;line-height:1.6;padding-left:20px;margin:18px 0 0;font-size:15px">
-        <li>Toque em <b>Baixar o CarVa</b>. Se o celular avisar, toque em <b>Baixar mesmo assim</b>.</li>
-        <li>Quando terminar, toque no arquivo <b>CarVa.apk</b> e em <b>Instalar</b>. Se pedir, permita instalar apps desta fonte.</li>
-        <li>Abra o <b>CarVa</b>: o teste grátis de 3 dias começa sozinho e o app te mostra o resto, com fotos.</li>
-      </ol>
-      <p style="margin-top:12px;font-size:14px">Só funciona em celular Android com Android Auto.</p>
-      <p style="margin-top:22px;font-size:14px">Já tem o app? Compre abaixo com o código que aparece nele.</p>
+<header>
+  <a class="marca" href="#topo"><img src="/img/logo.svg" alt="">CARVA</a>
+  <a class="btn peq" href="#comprar">Comprar</a>
+</header>
+
+<main id="topo">
+  <div class="heroi">
+    <div class="estrada" aria-hidden="true"></div>
+    <div class="luzes" aria-hidden="true" id="luzes"></div>
+    <div>
+      <div class="titulo">
+        <span class="selo">Para celular Android · Android Auto</span>
+        <h1>A tela do seu carro<br>virou <em>cinema</em></h1>
+        <p class="sub">YouTube, filmes, séries e canais direto na central do carro. Instale, conecte o celular e pronto.</p>
+        <div class="acoes">
+          <a class="btn" href="#baixar">Testar 3 dias grátis</a>
+          <a class="btn fantasma" href="#como">Como funciona</a>
+        </div>
+        <p class="miudo">Sem cadastro. Sem cartão para testar.</p>
+      </div>
+
+      <div class="painel" aria-hidden="true">
+        <div class="volante"></div>
+        <div class="central">
+          <div class="tela">
+            <div class="cena on"><img src="/img/central-menu.webp" alt=""></div>
+            <div class="cena filme"><b>▶ SEU FILME AQUI</b><div class="barra"></div></div>
+            <div class="dedo"></div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <label for="c">Código do seu celular (aparece no app CarVa)</label>
-    <input id="c" maxlength="9" autocomplete="off" placeholder="ABCD-1234">
-
-    <div class="planos">
-      <div class="plano on" data-plano="anual"><div><b>Anual</b><small>1 ano de uso</small></div><div class="preco">R$ 29,90</div></div>
-      <div class="plano" data-plano="vitalicia"><div><b>Vitalício</b><small>pague uma vez</small></div><div class="preco">R$ 49,00</div></div>
-    </div>
-
-    <button id="pagar" disabled>Pagamento em breve</button>
-    <div id="erro"></div>
   </div>
 
-  <div id="fim">
-    <div class="ok">✓</div>
-    <h1>Pagamento confirmado</h1>
-    <p>Volte para o app CarVa. Ele ativa sozinho em alguns segundos.</p>
-  </div>
+  <div class="faixa" aria-hidden="true"><div>
+    YouTube<span>●</span>Filmes<span>●</span>Séries<span>●</span>Canais ao vivo<span>●</span>Tela cheia<span>●</span>
+    YouTube<span>●</span>Filmes<span>●</span>Séries<span>●</span>Canais ao vivo<span>●</span>Tela cheia<span>●</span>
+  </div></div>
+
+  <section id="como">
+    <h2 class="revela">Em <em>3 passos</em><br>está na central</h2>
+    <div class="passos">
+      <div class="passo revela"><h3>Baixe o CarVa</h3><p>Toque em "Baixar" nesta página, no seu celular Android, e instale.</p></div>
+      <div class="passo revela"><h3>Libere no carro</h3><p>O app mostra cada toque com foto. Uma vez só, leva 1 minuto.</p></div>
+      <div class="passo revela"><h3>Conecte e assista</h3><p>Ligue o celular no carro e abra o CarVa na tela da central.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revela">Tudo na <em>tela grande</em></h2>
+    <div class="lista">
+      <div class="revela"><b>YouTube</b>Vídeos em tela cheia, com busca.</div>
+      <div class="revela"><b>Filmes e séries</b>Da sua lista IPTV, com capas e episódios.</div>
+      <div class="revela"><b>Canais</b>TV ao vivo para a espera ou a viagem.</div>
+      <div class="revela"><b>Controles</b>Pausar, voltar, avançar, volume e áudio.</div>
+    </div>
+  </section>
+
+  <section id="baixar">
+    <h2 class="revela">Baixe e teste <em>grátis</em></h2>
+    <div class="caixa revela">
+      <div class="baixar-box">
+        <a class="btn" href="/CarVa.apk" download>⬇ Baixar o CarVa (Android)</a>
+        <ol>
+          <li>Abra o arquivo baixado e toque em <b>Instalar</b>. Se o celular pedir, toque em <b>Configurações</b> e permita.</li>
+          <li>Abra o CarVa: o teste de <b>3 dias grátis</b> começa sozinho.</li>
+          <li>Siga "Configurar o carro" no próprio app, com as fotos.</li>
+        </ol>
+      </div>
+      <p class="dica">Funciona em celulares Android com Android Auto. iPhone ainda não.</p>
+    </div>
+  </section>
+
+  <section id="comprar">
+    <h2 class="revela">Gostou? <em>Fica com ele</em></h2>
+    <div class="caixa">
+      <div id="compra">
+        <span class="aviso" id="avisoTeste" style="display:none">TESTE · nenhum dinheiro é cobrado</span>
+        <label for="c">Código do seu celular <span style="font-weight:400">(o app já preenche quando você toca em Comprar)</span></label>
+        <input id="c" maxlength="9" autocomplete="off" placeholder="ABCD-1234">
+        <label>Escolha o plano</label>
+        <div class="planos">
+          <div class="plano on" data-plano="anual"><small>1 ano</small><strong>R$ 29,90</strong><small>menos de R$ 2,50 por mês</small></div>
+          <div class="plano" data-plano="vitalicia"><small>Para sempre</small><strong>R$ 49,00</strong><small>paga uma vez</small></div>
+        </div>
+        <button id="pagar" class="btn" disabled>Pagamento em breve</button>
+        <div id="erro"></div>
+        <p class="dica">Pagou, volte para o app: ele libera sozinho. A licença vale para este celular.</p>
+      </div>
+      <div id="fim">
+        <div class="ok">✓</div>
+        <h2 style="margin:10px 0 8px">Pagamento confirmado</h2>
+        <p class="dica">Volte para o app CarVa. Ele ativa sozinho em alguns segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revela">Dúvidas</h2>
+    <details><summary>Preciso criar conta ou senha?</summary><p>Não. O CarVa reconhece o seu celular. Você só paga e volta para o app.</p></details>
+    <details><summary>Os filmes e canais já vêm no app?</summary><p>O YouTube funciona na hora. Filmes, séries e canais vêm da sua lista IPTV: você cola o link dela no app.</p></details>
+    <details><summary>Funciona sem fio?</summary><p>Sim, se o seu carro tem Android Auto sem fio ou com um adaptador. Com cabo a imagem fica mais firme.</p></details>
+    <details><summary>Posso passar para outra pessoa?</summary><p>A licença é deste celular. Mande o link para o amigo: ele ganha 3 dias grátis para testar.</p></details>
+    <details><summary>É seguro assistir dirigindo?</summary><p>Não assista enquanto dirige. Use com o carro parado ou deixe só o som tocando.</p></details>
+  </section>
 </main>
+
+<a class="btn fixo some" id="fixo" href="#baixar">Testar 3 dias grátis</a>
+
+<footer>CarVa · YouTube é marca do Google. O CarVa não é ligado ao Google nem ao YouTube.<br>Não assista vídeos enquanto dirige.</footer>
+
 <script>
+  // Luzes da estrada passando (só enfeite).
+  const luzes = document.getElementById('luzes');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement('i');
+      const lado = i % 2 ? 1 : -1, ab = 8 + Math.random() * 40;
+      el.className = Math.random() < .35 ? 'r' : '';
+      el.style.setProperty('--x0', (lado * 4) + 'px');
+      el.style.setProperty('--x1', (lado * ab) + 'vw');
+      el.style.setProperty('--g', (-lado * (15 + ab)) + 'deg');
+      el.style.animationDelay = (Math.random() * 2.4).toFixed(2) + 's';
+      el.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + 's';
+      luzes.appendChild(el);
+    }
+  }
+  // A central alterna menu -> "filme tocando".
+  const cenas = document.querySelectorAll('.cena'); let k = 0;
+  setInterval(() => { cenas[k].classList.remove('on'); k = (k + 1) % cenas.length; cenas[k].classList.add('on'); }, 4800);
+  // Seções aparecem ao rolar.
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('vis')), {threshold: .15});
+  document.querySelectorAll('.revela').forEach(el => io.observe(el));
+  // Botão fixo aparece depois do topo.
+  const fixo = document.getElementById('fixo');
+  addEventListener('scroll', () => fixo.classList.toggle('some', scrollY < innerHeight * .8 || scrollY > document.body.scrollHeight - innerHeight * 2.2), {passive: true});
+
+  // ----- compra -----
+  const q = new URLSearchParams(location.search);
   const campo = document.getElementById('c');
-  campo.value = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
-  if (!campo.value) document.getElementById('baixar').style.display = 'block';
-  // Quem indicou fica guardado neste navegador até a compra.
-  const r = new URLSearchParams(location.search).get('r');
-  if (r) localStorage.setItem('carva_r', r.toUpperCase());
+  campo.value = (q.get('c') || '').toUpperCase();
+  const alvo = campo.value ? 'comprar' : (location.pathname.startsWith('/baixar') ? 'baixar' : '');
+  if (alvo) addEventListener('load', () => setTimeout(() =>
+    document.getElementById(alvo).scrollIntoView({behavior: 'instant', block: 'start'}), 50));
+  if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
   campo.addEventListener('input', () => {
     let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
     campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
   });
-  // Pagamento de teste só quando a loja estiver em modo de teste.
   fetch('/api/config').then(r => r.json()).then(cfg => {
     if (!cfg.teste) return;
     document.getElementById('avisoTeste').style.display = 'inline-block';
-    const b = document.getElementById('pagar');
-    b.disabled = false; b.textContent = 'Pagar (teste)';
+    const b = document.getElementById('pagar'); b.disabled = false; b.textContent = 'Pagar (teste)';
   }).catch(() => {});
   let plano = 'anual';
   document.querySelectorAll('.plano').forEach(el => el.onclick = () => {
@@ -95,19 +321,14 @@
     el.classList.add('on'); plano = el.dataset.plano;
   });
   document.getElementById('pagar').onclick = async (e) => {
-    const erro = document.getElementById('erro');
-    erro.textContent = '';
-    e.target.disabled = true;
+    const erro = document.getElementById('erro'); erro.textContent = ''; e.target.disabled = true;
     try {
       const r = await fetch('/api/pagar-teste', {method: 'POST', headers: {'Content-Type': 'application/json'},
-                                                 body: JSON.stringify({c: campo.value, plano, r: localStorage.getItem('carva_r') || ''})});
+        body: JSON.stringify({c: campo.value, plano, r: localStorage.getItem('carva_r') || ''})});
       if (!r.ok) throw new Error(await r.text());
       document.getElementById('compra').style.display = 'none';
       document.getElementById('fim').style.display = 'block';
-    } catch (x) {
-      erro.textContent = x.message || 'Não deu certo. Tente de novo.';
-      e.target.disabled = false;
-    }
+    } catch (x) { erro.textContent = x.message || 'Não deu certo. Tente de novo.'; e.target.disabled = false; }
   };
 </script>
 </body>
