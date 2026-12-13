@@ -797,6 +797,7 @@
     } catch (e) {}
   }
   carregarPreco(); campo.addEventListener('change', carregarPreco);
+  if (campo.value) document.getElementById('fixo')?.remove();   // na página de pagamento, sem botão de baixar por cima
 
   campo.addEventListener('input', () => {
     let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
