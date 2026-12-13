@@ -129,6 +129,11 @@
   .plano:hover{transform:translateY(-2px)}
   .plano.on{border-color:var(--vermelho);box-shadow:0 0 30px var(--vermelho-sombra)}
   .plano small{display:block;color:var(--cinza);font-size:13px;font-weight:600}
+  .plano .de{display:block;color:var(--cinza);font-size:14px;min-height:18px}
+  .oferta{margin:-8px 0 20px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--vermelho) 14%,#000);
+    border:1px solid color-mix(in srgb,var(--vermelho) 45%,transparent);font-weight:700;text-align:center;line-height:1.4}
+  .oferta b{color:#fff;font-variant-numeric:tabular-nums}
+
   .plano strong{display:block;font:400 clamp(26px,7vw,34px) var(--display);margin:4px 0;white-space:nowrap}
   #pagar{width:100%}
   #erro{color:#ff6b81;margin-top:12px;min-height:20px;font-weight:600}
@@ -675,9 +680,10 @@
         <input id="r" maxlength="9" autocomplete="off" placeholder="ABCD-1234" style="width:100%;font:600 18px var(--corpo);letter-spacing:.1em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:14px;color:#fff;padding:10px">
         <label>Escolha o plano</label>
         <div class="planos">
-          <div class="plano on" data-plano="anual"><small>1 ano</small><strong>R$ 29,90</strong><small>menos de R$ 2,50 por mês</small></div>
-          <div class="plano" data-plano="vitalicia"><small>Para sempre</small><strong>R$ 49,00</strong><small>paga uma vez</small></div>
+          <div class="plano on" data-plano="anual"><small>1 ano</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
+          <div class="plano" data-plano="vitalicia"><small>Para sempre</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>paga uma vez</small></div>
         </div>
+        <p class="oferta" id="oferta" style="display:none"></p>
         <button id="pagar" class="btn" disabled>Pagamento em breve</button>
         <div id="erro"></div>
         <p class="dica">Pagou, volte para o app: ele libera sozinho. A licença vale para este celular.</p>
@@ -765,6 +771,33 @@
   if (campo.value) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'block'; }
   if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
   document.getElementById('r').value = localStorage.getItem('carva_r') || '';
+  // Preço deste celular: especial até 3 dias depois do teste, depois o cheio.
+  const reais = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
+  async function carregarPreco() {
+    if (!campo.value) return;
+    try {
+      const p = await (await fetch('/api/preco?c=' + encodeURIComponent(campo.value))).json();
+      document.getElementById('pA').textContent = reais(p.anual);
+      document.getElementById('pV').textContent = reais(p.vitalicia);
+      document.getElementById('mesA').textContent = 'menos de ' + reais(Math.ceil(p.anual / 12 / 10) * 10) + ' por mês';
+      const of = document.getElementById('oferta');
+      if (p.especial && p.ate) {
+        document.getElementById('deA').textContent = reais(p.cheio.anual);
+        document.getElementById('deV').textContent = reais(p.cheio.vitalicia);
+        const fim = new Date(p.ate);
+        const tick = () => {
+          const ms = fim - Date.now();
+          if (ms <= 0) { of.textContent = 'O preço de quem testou acabou.'; return carregarPreco(); }
+          const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+          of.innerHTML = 'Preço de quem testou · acaba em <b>' + (d ? d + 'd ' : '') + h + 'h ' + String(m).padStart(2, '0') + 'min</b><br><span style="font-weight:500;color:var(--cinza)">Depois volta ao preço normal.</span>';
+        };
+        tick(); clearInterval(window._of); window._of = setInterval(tick, 30000);
+        of.style.display = '';
+      } else { of.style.display = 'none'; document.getElementById('deA').textContent = document.getElementById('deV').textContent = ''; }
+    } catch (e) {}
+  }
+  carregarPreco(); campo.addEventListener('change', carregarPreco);
+
   campo.addEventListener('input', () => {
     let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
     campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
