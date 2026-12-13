@@ -2,6 +2,7 @@
 // Vercel. Desligar (apagar a variável) antes de vender, senão libera de graça.
 const { licencaPaga, codigoValido, limpar } = require("../lib/licenca");
 const { buscar, salvar } = require("../lib/banco");
+const { premiarQuemIndicou } = require("../lib/indicacao");
 
 module.exports = async (req, res) => {
   if (process.env.MODO_TESTE !== "1") return res.status(403).send("pagamento de teste desligado");
@@ -13,10 +14,13 @@ module.exports = async (req, res) => {
   const r = limpar(corpo.r);
   try {
     const antes = await buscar(c);
+    const primeiraCompra = !(antes && antes.pago);
+    const indicador = antes?.indicado_por || (codigoValido(r) && r !== c ? r : null);
     await salvar({
-      codigo: c, pago: licencaPaga(c, plano), plano, pago_em: new Date().toISOString(),
-      indicado_por: antes?.indicado_por || (codigoValido(r) && r !== c ? r : null),
+      codigo: c, pago: licencaPaga(c, plano, antes?.meses_ganhos || 0), plano,
+      pago_em: new Date().toISOString(), indicado_por: indicador,
     });
+    if (primeiraCompra) await premiarQuemIndicou(indicador);
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(500).send("erro");

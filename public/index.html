@@ -651,20 +651,18 @@
     </div>
   </section>
   <section id="comprar">
-    <h2 class="revela">Depois do teste, <em>fica com ele</em></h2>
+    <h2 class="revela">Sem pressa, <em>sem compromisso</em></h2>
     <div class="caixa">
       <div id="vitrine">
-        <div class="planos">
-          <div class="plano on"><small>1 ano</small><strong>R$ 29,90</strong><small>menos de R$ 2,50 por mês</small></div>
-          <div class="plano"><small>Para sempre</small><strong>R$ 49,00</strong><small>paga uma vez</small></div>
-        </div>
+        <p class="dica" style="font-size:17px;margin:0 0 18px;color:#d6d8de">Use à vontade por 3 dias. Se fizer falta, você continua pelo próprio app, com um valor que cabe no bolso. Se não gostar, não paga nada.</p>
         <a class="btn" style="width:100%" href="#baixar"><svg class="ico btn-ico"><use href="#i-gift"/></svg> Começar o teste grátis</a>
-        <p class="dica">Você só paga se gostar. A compra é feita no próprio app, em 1 minuto.</p>
       </div>
       <div id="compra" style="display:none">
         <span class="aviso" id="avisoTeste" style="display:none">TESTE · nenhum dinheiro é cobrado</span>
         <label for="c">Código do seu celular <span style="font-weight:400">(o app já preenche quando você toca em Comprar)</span></label>
         <input id="c" maxlength="9" autocomplete="off" placeholder="ABCD-1234">
+        <label for="r">Quem te indicou? <span style="font-weight:400">(opcional · o código do amigo)</span></label>
+        <input id="r" maxlength="9" autocomplete="off" placeholder="ABCD-1234" style="width:100%;font:600 18px var(--corpo);letter-spacing:.1em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:14px;color:#fff;padding:10px">
         <label>Escolha o plano</label>
         <div class="planos">
           <div class="plano on" data-plano="anual"><small>1 ano</small><strong>R$ 29,90</strong><small>menos de R$ 2,50 por mês</small></div>
@@ -688,6 +686,7 @@
     <details><summary>Os filmes e canais já vêm no app?</summary><p>O YouTube funciona na hora. Filmes, séries e canais vêm da sua lista IPTV: você cola o link dela no app.</p></details>
     <details><summary>Funciona sem fio?</summary><p>Sim, se o seu carro tem Android Auto sem fio ou com um adaptador. Com cabo a imagem fica mais firme.</p></details>
     <details><summary>Posso passar para outra pessoa?</summary><p>A licença é deste celular. Mande o link para o amigo: ele ganha 3 dias grátis para testar.</p></details>
+    <details><summary>Ganho algo indicando?</summary><p>Sim. Cada amigo que assinar com o seu código te dá <b>+1 mês grátis</b>, até 12 meses. O seu código fica no app, em "Mostre para um amigo".</p></details>
     <details><summary>É seguro assistir dirigindo?</summary><p>Não assista enquanto dirige. Use com o carro parado ou deixe só o som tocando.</p></details>
   </section>
 </main>
@@ -742,6 +741,7 @@
     document.getElementById(alvo)?.scrollIntoView({behavior: 'instant', block: 'start'}), 50));
   if (campo.value) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'block'; }
   if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
+  document.getElementById('r').value = localStorage.getItem('carva_r') || '';
   campo.addEventListener('input', () => {
     let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
     campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
@@ -760,7 +760,7 @@
     const erro = document.getElementById('erro'); erro.textContent = ''; e.target.disabled = true;
     try {
       const r = await fetch('/api/pagar-teste', {method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({c: campo.value, plano, r: localStorage.getItem('carva_r') || ''})});
+        body: JSON.stringify({c: campo.value, plano, r: document.getElementById('r').value})});
       if (!r.ok) throw new Error(await r.text());
       document.getElementById('compra').style.display = 'none';
       document.getElementById('fim').style.display = 'block';
