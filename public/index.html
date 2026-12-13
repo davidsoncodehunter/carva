@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarVa · Comprar</title>
+<style>
+  :root{--fundo:#0B0B0F;--card:#16161D;--txt:#F4F4F6;--apagado:#8E8EA0;--vermelho:#FF1E3C;--verde:#4ADE80}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--fundo);color:var(--txt);
+       font-family:-apple-system,"SF Pro Display","Segoe UI",sans-serif;display:flex;justify-content:center}
+  main{width:100%;max-width:440px;padding:40px 22px 60px}
+  .marca{font-weight:800;font-size:30px;letter-spacing:-.5px}
+  .marca b{color:var(--vermelho)}
+  .aviso{display:inline-block;margin-top:10px;font-size:12px;color:#FBBF24;border:1px solid #6B5310;
+         border-radius:99px;padding:4px 10px}
+  h1{font-size:26px;line-height:1.15;margin:26px 0 8px}
+  p{color:var(--apagado);line-height:1.5;margin:0}
+  label{display:block;margin-top:28px;font-size:13px;color:var(--apagado)}
+  input{width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #2A2A33;background:var(--card);
+        color:var(--txt);font:700 26px ui-monospace,Menlo,monospace;letter-spacing:2px;text-align:center}
+  .planos{display:grid;gap:12px;margin-top:22px}
+  .plano{display:flex;justify-content:space-between;align-items:center;padding:18px;border-radius:16px;
+         background:var(--card);border:2px solid transparent;cursor:pointer}
+  .plano.on{border-color:var(--vermelho)}
+  .plano small{display:block;color:var(--apagado);margin-top:3px}
+  .preco{font-weight:800;font-size:20px}
+  button{width:100%;margin-top:24px;padding:18px;border:0;border-radius:16px;background:var(--vermelho);color:#fff;
+         font-weight:800;font-size:18px;cursor:pointer}
+  button:disabled{opacity:.5}
+  #fim{display:none;text-align:center;margin-top:40px}
+  #fim .ok{font-size:56px;color:var(--verde)}
+  #erro{color:#F87171;margin-top:12px;min-height:20px}
+</style>
+</head>
+<body>
+<main>
+  <div id="compra">
+    <div class="marca">Car<b>Va</b></div>
+    <span class="aviso" id="avisoTeste" style="display:none">TESTE · nenhum dinheiro é cobrado</span>
+    <h1>YouTube, filmes e séries na tela do carro.</h1>
+    <p>Pague e o CarVa libera sozinho no seu celular.</p>
+
+    <div id="baixar" style="display:none">
+      <a href="/CarVa.apk" style="display:block;margin-top:26px;padding:18px;border-radius:16px;background:#fff;color:#0B0B0F;
+         text-align:center;font-weight:800;font-size:18px;text-decoration:none">Baixar o CarVa (Android)</a>
+      <ol style="color:#D4D4DC;line-height:1.6;padding-left:20px;margin:18px 0 0;font-size:15px">
+        <li>Toque em <b>Baixar o CarVa</b>. Se o celular avisar, toque em <b>Baixar mesmo assim</b>.</li>
+        <li>Quando terminar, toque no arquivo <b>CarVa.apk</b> e em <b>Instalar</b>. Se pedir, permita instalar apps desta fonte.</li>
+        <li>Abra o <b>CarVa</b>: o teste grátis de 3 dias começa sozinho e o app te mostra o resto, com fotos.</li>
+      </ol>
+      <p style="margin-top:12px;font-size:14px">Só funciona em celular Android com Android Auto.</p>
+      <p style="margin-top:22px;font-size:14px">Já tem o app? Compre abaixo com o código que aparece nele.</p>
+    </div>
+
+    <label for="c">Código do seu celular (aparece no app CarVa)</label>
+    <input id="c" maxlength="9" autocomplete="off" placeholder="ABCD-1234">
+
+    <div class="planos">
+      <div class="plano on" data-plano="anual"><div><b>Anual</b><small>1 ano de uso</small></div><div class="preco">R$ 29,90</div></div>
+      <div class="plano" data-plano="vitalicia"><div><b>Vitalício</b><small>pague uma vez</small></div><div class="preco">R$ 49,00</div></div>
+    </div>
+
+    <button id="pagar" disabled>Pagamento em breve</button>
+    <div id="erro"></div>
+  </div>
+
+  <div id="fim">
+    <div class="ok">✓</div>
+    <h1>Pagamento confirmado</h1>
+    <p>Volte para o app CarVa. Ele ativa sozinho em alguns segundos.</p>
+  </div>
+</main>
+<script>
+  const campo = document.getElementById('c');
+  campo.value = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  if (!campo.value) document.getElementById('baixar').style.display = 'block';
+  // Quem indicou fica guardado neste navegador até a compra.
+  const r = new URLSearchParams(location.search).get('r');
+  if (r) localStorage.setItem('carva_r', r.toUpperCase());
+  campo.addEventListener('input', () => {
+    let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
+    campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
+  });
+  // Pagamento de teste só quando a loja estiver em modo de teste.
+  fetch('/api/config').then(r => r.json()).then(cfg => {
+    if (!cfg.teste) return;
+    document.getElementById('avisoTeste').style.display = 'inline-block';
+    const b = document.getElementById('pagar');
+    b.disabled = false; b.textContent = 'Pagar (teste)';
+  }).catch(() => {});
+  let plano = 'anual';
+  document.querySelectorAll('.plano').forEach(el => el.onclick = () => {
+    document.querySelectorAll('.plano').forEach(x => x.classList.remove('on'));
+    el.classList.add('on'); plano = el.dataset.plano;
+  });
+  document.getElementById('pagar').onclick = async (e) => {
+    const erro = document.getElementById('erro');
+    erro.textContent = '';
+    e.target.disabled = true;
+    try {
+      const r = await fetch('/api/pagar-teste', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                                 body: JSON.stringify({c: campo.value, plano, r: localStorage.getItem('carva_r') || ''})});
+      if (!r.ok) throw new Error(await r.text());
+      document.getElementById('compra').style.display = 'none';
+      document.getElementById('fim').style.display = 'block';
+    } catch (x) {
+      erro.textContent = x.message || 'Não deu certo. Tente de novo.';
+      e.target.disabled = false;
+    }
+  };
+</script>
+</body>
+</html>

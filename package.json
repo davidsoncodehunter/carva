@@ -1,0 +1,6 @@
+{
+  "name": "carva-loja",
+  "private": true,
+  "description": "Loja do CarVa: teste grátis, compra e liberação automática do app.",
+  "engines": { "node": ">=20" }
+}

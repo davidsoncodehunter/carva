@@ -1,0 +1,24 @@
+// POST /api/pagar-teste -> pagamento SIMULADO. Só funciona com MODO_TESTE=1 na
+// Vercel. Desligar (apagar a variável) antes de vender, senão libera de graça.
+const { licencaPaga, codigoValido, limpar } = require("../lib/licenca");
+const { buscar, salvar } = require("../lib/banco");
+
+module.exports = async (req, res) => {
+  if (process.env.MODO_TESTE !== "1") return res.status(403).send("pagamento de teste desligado");
+  if (req.method !== "POST") return res.status(405).send("use POST");
+  const corpo = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+  const c = limpar(corpo.c);
+  const plano = corpo.plano === "vitalicia" ? "vitalicia" : "anual";
+  if (!codigoValido(c)) return res.status(400).send("Código do celular inválido. Ele é como ABCD-1234.");
+  const r = limpar(corpo.r);
+  try {
+    const antes = await buscar(c);
+    await salvar({
+      codigo: c, pago: licencaPaga(c, plano), plano, pago_em: new Date().toISOString(),
+      indicado_por: antes?.indicado_por || (codigoValido(r) && r !== c ? r : null),
+    });
+    res.status(200).json({ ok: true });
+  } catch (e) {
+    res.status(500).send("erro");
+  }
+};
