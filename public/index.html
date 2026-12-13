@@ -168,6 +168,11 @@
     animation:onda 2.4s var(--ease-out) 1.1s infinite}
   @keyframes onda{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
   @media (max-width:640px){ .ic .bola{width:44px;height:44px;border-radius:14px} .ic span{font-size:9px} }
+  /* segunda leva: sai da central quando a pessoa rola a página ou passa o mouse */
+  .ic.extra{animation:none;opacity:0}
+  .ic.extra.solta{animation:sai .9s var(--ease-out) both, flutua 4.5s ease-in-out infinite;
+    animation-delay:calc(var(--j)*110ms), calc(1s + var(--j)*300ms)}
+
 
 
   /* ícones (Lucide) e acabamento premium */
@@ -250,6 +255,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .revela{opacity:1;transform:none}
+    .ic,.ic.extra{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}
   }
 </style>
 </head>
@@ -402,7 +408,7 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-popcorn" viewBox="0 0 24 24"><svg
+  <polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <line x1="9" x2="9.01" y1="9" y2="9" /> <line x1="15" x2="15.01" y1="9" y2="9" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /> <circle cx="6" cy="18" r="3" /> <circle cx="18" cy="16" r="3" /></symbol><symbol id="i-popcorn" viewBox="0 0 24 24"><svg
   class="lucide lucide-popcorn"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -562,7 +568,11 @@
           <div class="ic" style="--i:1;--cor:#2563eb;--r:6deg;--fx:0.12;--fy:0.8"><div class="bola"><svg class="ico"><use href="#i-clapperboard"/></svg></div><span>Filmes</span></div>
           <div class="ic" style="--i:2;--cor:#8b5cf6;--r:8deg;--fx:0.93;--fy:0.26"><div class="bola"><svg class="ico"><use href="#i-list-video"/></svg></div><span>Séries</span></div>
           <div class="ic" style="--i:3;--cor:#16a34a;--r:-6deg;--fx:0.89;--fy:0.8"><div class="bola"><svg class="ico"><use href="#i-radio-tower"/></svg></div><span>Canais</span></div>
-          <div class="ic" style="--i:4;--cor:#f59e0b;--r:0deg;--fx:0.7;--fy:-0.02"><div class="bola"><svg class="ico"><use href="#i-popcorn"/></svg></div><span>Pipoca</span></div>
+          <div class="ic" style="--i:4;--cor:#ec4899;--r:-4deg;--fx:0.7;--fy:-0.02"><div class="bola"><svg class="ico"><use href="#i-smile"/></svg></div><span>Desenhos</span></div>
+          <div class="ic extra" style="--j:0;--cor:#eab308;--r:6deg;--fx:0.3;--fy:-0.03"><div class="bola"><svg class="ico"><use href="#i-trophy"/></svg></div><span>Futebol</span></div>
+          <div class="ic extra" style="--j:1;--cor:#06b6d4;--r:-7deg;--fx:0.01;--fy:0.56"><div class="bola"><svg class="ico"><use href="#i-map"/></svg></div><span>Viagem</span></div>
+          <div class="ic extra" style="--j:2;--cor:#f97316;--r:7deg;--fx:0.99;--fy:0.53"><div class="bola"><svg class="ico"><use href="#i-armchair"/></svg></div><span>Conforto</span></div>
+          <div class="ic extra" style="--j:3;--cor:#e11d48;--r:-3deg;--fx:0.5;--fy:1.0"><div class="bola"><svg class="ico"><use href="#i-music"/></svg></div><span>Música</span></div>
         </div>
         <div class="central">
           <div class="tela">
@@ -717,11 +727,24 @@
     const w = painel.clientWidth, h = painel.clientHeight;
     document.querySelectorAll('.ic').forEach(el => {
       const fx = +getComputedStyle(el).getPropertyValue('--fx'), fy = +getComputedStyle(el).getPropertyValue('--fy');
-      el.style.setProperty('--tx', ((fx - .5) * w).toFixed(0) + 'px');
+      // Nunca deixa o ícone sair da tela (celular estreito).
+      const r = painel.getBoundingClientRect(), meio = r.left + w / 2, folga = 38;
+      let tx = (fx - .5) * w;
+      tx = Math.max(folga - meio, Math.min(innerWidth - folga - meio, tx));
+      el.style.setProperty('--tx', tx.toFixed(0) + 'px');
       el.style.setProperty('--ty', ((fy - .52) * h).toFixed(0) + 'px');
     });
   }
   posicionar(); addEventListener('resize', posicionar);
+  // Segunda leva de ícones: sai ao rolar a página (ou ao passar o mouse na central).
+  const extras = [...document.querySelectorAll('.ic.extra')];
+  const soltar = (todos) => extras.forEach((el, j) => {
+    if (todos || scrollY > 30 + j * 70) el.classList.add('solta');
+  });
+  addEventListener('scroll', () => soltar(false), {passive: true});
+  painel.addEventListener('pointerenter', () => soltar(true), {once: true});
+  setTimeout(() => soltar(true), 9000);   // quem não rola também vê
+
   // A central alterna menu -> "filme tocando".
   const cenas = document.querySelectorAll('.cena'); let k = 0;
   setInterval(() => { cenas[k].classList.remove('on'); k = (k + 1) % cenas.length; cenas[k].classList.add('on'); }, 4800);
