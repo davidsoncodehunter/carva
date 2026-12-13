@@ -724,9 +724,9 @@
   const q = new URLSearchParams(location.search);
   const campo = document.getElementById('c');
   campo.value = (q.get('c') || '').toUpperCase();
-  const alvo = campo.value ? 'comprar' : (location.pathname.startsWith('/baixar') ? 'baixar' : '');
+  const alvo = campo.value ? 'comprar' : (location.pathname.startsWith('/baixar') ? 'baixar' : location.hash.slice(1));
   if (alvo) addEventListener('load', () => setTimeout(() =>
-    document.getElementById(alvo).scrollIntoView({behavior: 'instant', block: 'start'}), 50));
+    document.getElementById(alvo)?.scrollIntoView({behavior: 'instant', block: 'start'}), 50));
   if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
   campo.addEventListener('input', () => {
     let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
