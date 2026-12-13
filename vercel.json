@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/baixar", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/baixar", "destination": "/" }],
   "headers": [
     { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
     { "source": "/CarVa.apk", "headers": [
