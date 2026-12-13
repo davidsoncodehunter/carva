@@ -152,7 +152,7 @@
   .ic{position:absolute;left:50%;top:52%;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;
     translate:-50% -50%;animation:sai 1s var(--ease-out) both, flutua 4.5s ease-in-out infinite;
     animation-delay:calc(1.2s + var(--i)*90ms), calc(2.3s + var(--i)*300ms)}
-  .ic .bola{width:clamp(46px,7vw,70px);aspect-ratio:1;border-radius:20px;display:grid;place-items:center;
+  .ic .bola{width:clamp(46px,7vw,70px);height:clamp(46px,7vw,70px);border-radius:20px;display:grid;place-items:center;
     background:var(--cor);box-shadow:0 12px 34px color-mix(in srgb,var(--cor) 55%,transparent),inset 0 1px 0 #ffffff40}
   .ic svg{width:56%;height:56%}
   .ic span{font:800 clamp(10px,1.4vw,13px) var(--corpo);letter-spacing:.04em;text-transform:uppercase;color:#fff;
@@ -163,7 +163,69 @@
   .central::after{content:"";position:absolute;inset:-2px;border-radius:20px;border:2px solid var(--vermelho);opacity:0;
     animation:onda 2.4s var(--ease-out) 1.1s infinite}
   @keyframes onda{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
-  @media (max-width:640px){ .ic .bola{width:44px;border-radius:14px} .ic span{font-size:9px} }
+  @media (max-width:640px){ .ic .bola{width:44px;height:44px;border-radius:14px} .ic span{font-size:9px} }
+
+
+  /* ícones (Lucide) e acabamento premium */
+  .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .btn-ico{width:20px;height:20px;stroke-width:2.2}
+  .ic .bola{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--cor) 92%,#fff 8%),color-mix(in srgb,var(--cor) 55%,#000));
+    border:1px solid #ffffff30;backdrop-filter:blur(8px)}
+  .ic .bola::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#ffffff38,transparent 45%)}
+  .ic .bola .ico{width:46%;height:46%;max-height:46%;color:#fff;stroke-width:1.9;position:relative}
+  .lista div{position:relative;overflow:hidden;transition:transform .3s var(--ease-out),border-color .3s}
+  .lista div:hover{transform:translateY(-4px);border-color:#ff003366}
+  .lista .grande{display:block;width:40px;height:40px;padding:9px;border-radius:12px;color:var(--vermelho);
+    background:#ff003314;border:1px solid #ff003333;margin-bottom:14px;box-sizing:content-box}
+  .passo-ico{position:absolute;right:22px;top:26px;width:30px;height:30px;color:#ffffff55}
+  .passo{transition:transform .3s var(--ease-out),border-color .3s}
+  .passo:hover{transform:translateY(-4px);border-color:#ff003355}
+  .caixa,.passo,.lista div{background:linear-gradient(160deg,#16181f 0%,#0b0c10 100%);
+    box-shadow:inset 0 1px 0 #ffffff12,0 20px 60px #0008}
+  .cena.filme b{display:inline-flex;align-items:center;gap:10px}
+  /* história: cenas na central */
+  .cap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:clamp(60px,9vw,110px)}
+  .cap:nth-child(even) .mini{order:2}
+  .cap .quando{font:800 13px var(--corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho);margin-bottom:10px}
+  .cap h3{font:400 clamp(30px,4.6vw,48px)/1 var(--display);text-transform:uppercase;margin-bottom:14px}
+  .cap p{color:var(--cinza);font-size:18px;line-height:1.55}
+  .mini{position:relative;aspect-ratio:16/9;border-radius:18px;padding:8px;background:#050608;border:1px solid #2a2e39;
+    box-shadow:0 0 0 5px #0c0d12,0 30px 70px #000,0 0 70px var(--brilho,var(--vermelho-sombra));overflow:hidden}
+  .mini .t{position:relative;height:100%;border-radius:11px;overflow:hidden;background:#0b0c10}
+  .revela .mini{transform:perspective(900px) rotateY(-14deg) scale(.92);transition:transform 1s var(--ease-out)}
+  .cap:nth-child(even).revela .mini{transform:perspective(900px) rotateY(14deg) scale(.92)}
+  .revela.vis .mini{transform:none}
+  /* YouTube: grade de vídeos */
+  .yt{display:grid;grid-template-columns:repeat(3,1fr);gap:7%;padding:8%}
+  .yt i{position:relative;border-radius:8px;aspect-ratio:16/9;background:var(--g);opacity:0;transform:translateY(12px)}
+  .vis .yt i{animation:entra .6s var(--ease-out) forwards;animation-delay:calc(.25s + var(--n)*60ms)}
+  .yt i::after{content:"";position:absolute;inset:0;margin:auto;width:26%;aspect-ratio:1.4;border-radius:6px;background:#ff0033cc;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .yt i::before{content:"";position:absolute;inset:0;margin:auto;width:8%;aspect-ratio:.8;z-index:1;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+  .yt i.sel{outline:3px solid #fff;outline-offset:2px}
+  @keyframes entra{to{opacity:1;transform:none}}
+  /* TV ao vivo */
+  .tv{display:grid;place-items:center;height:100%;background:radial-gradient(80% 90% at 50% 60%,#0f7a3a 0%,#063019 55%,#020a05 100%)}
+  .tv .campo{position:absolute;inset:18% 10%;border:2px solid #ffffff55;border-radius:4px}
+  .tv .campo::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}
+  .tv .campo::after{content:"";position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:2px solid #ffffff55;border-radius:50%;translate:-50% -50%}
+  .tv .bolinha{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;left:20%;top:60%;animation:chute 3.2s var(--ease-out) infinite alternate}
+  @keyframes chute{to{transform:translate(min(28vw,260px),-60px)}}
+  .vivo{position:absolute;left:5%;top:7%;font:800 12px var(--corpo);background:var(--vermelho);padding:4px 9px;border-radius:6px;letter-spacing:.08em}
+  .vivo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;animation:pisca 1s steps(2) infinite}
+  @keyframes pisca{50%{opacity:0}}
+  .placar{position:absolute;right:5%;top:7%;font:400 18px var(--display);background:#000b;padding:3px 10px;border-radius:6px;letter-spacing:.06em}
+  .canal{position:absolute;left:5%;bottom:8%;font:800 13px var(--corpo);color:#ffffffcc}
+  /* Séries: capas e episódios */
+  .se{display:flex;gap:5%;padding:7% 6%;height:100%}
+  .se .capa{flex:0 0 30%;border-radius:10px;background:linear-gradient(160deg,#8b5cf6,#2b1460);position:relative;opacity:0;transform:scale(.9)}
+  .vis .se .capa{animation:entra .7s var(--ease-out) .3s forwards}
+  .se .capa b{position:absolute;left:10%;bottom:8%;font:400 clamp(14px,2vw,22px)/1 var(--display);letter-spacing:.04em}
+  .se ul{list-style:none;flex:1;display:grid;gap:9%;align-content:center}
+  .se li{height:16%;min-height:16px;border-radius:7px;background:#ffffff14;position:relative;overflow:hidden;opacity:0;transform:translateX(14px)}
+  .vis .se li{animation:entra .5s var(--ease-out) forwards;animation-delay:calc(.45s + var(--n)*80ms)}
+  .se li::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#8b5cf6aa}
+  @media (max-width:760px){ .cap{grid-template-columns:1fr} .cap:nth-child(even) .mini{order:0} }
   @media (max-width:640px){
     .heroi{padding-top:96px}
     .painel{aspect-ratio:4/3.1;margin-top:64px}
@@ -178,6 +240,284 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Lucide icons, ISC license --><symbol id="i-badge-check" viewBox="0 0 24 24"><svg
+  class="lucide lucide-badge-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><svg
+  class="lucide lucide-car-front"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
+  <path d="M7 14h.01" />
+  <path d="M17 14h.01" />
+  <rect width="18" height="8" x="3" y="10" rx="2" />
+  <path d="M5 18v2" />
+  <path d="M19 18v2" /></symbol><symbol id="i-circle-play" viewBox="0 0 24 24"><svg
+  class="lucide lucide-circle-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polygon points="10 8 16 12 10 16 10 8" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clapperboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+  <path d="m6.2 5.3 3.1 3.9" />
+  <path d="m12.4 3.4 3.1 4" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><svg
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></symbol><symbol id="i-film" viewBox="0 0 24 24"><svg
+  class="lucide lucide-film"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M7 3v18" />
+  <path d="M3 7.5h4" />
+  <path d="M3 12h18" />
+  <path d="M3 16.5h4" />
+  <path d="M17 3v18" />
+  <path d="M17 7.5h4" />
+  <path d="M17 16.5h4" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><svg
+  class="lucide lucide-gift"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="3" y="8" width="18" height="4" rx="1" />
+  <path d="M12 8v13" />
+  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+  <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-list-video" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list-video"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12H3" />
+  <path d="M16 6H3" />
+  <path d="M12 18H3" />
+  <path d="m16 12 5 3-5 3v-6Z" /></symbol><symbol id="i-monitor-play" viewBox="0 0 24 24"><svg
+  class="lucide lucide-monitor-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z" />
+  <path d="M12 17v4" />
+  <path d="M8 21h8" />
+  <rect x="2" y="3" width="20" height="14" rx="2" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><svg
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-popcorn" viewBox="0 0 24 24"><svg
+  class="lucide lucide-popcorn"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4" />
+  <path d="M10 22 9 8" />
+  <path d="m14 22 1-14" />
+  <path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z" /></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24"><svg
+  class="lucide lucide-radio-tower"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><svg
+  class="lucide lucide-smartphone"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><svg
+  class="lucide lucide-timer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-tv" viewBox="0 0 24 24"><svg
+  class="lucide lucide-tv"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
+  <polyline points="17 2 12 7 7 2" /></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><svg
+  class="lucide lucide-wifi"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20h.01" />
+  <path d="M2 8.82a15 15 0 0 1 20 0" />
+  <path d="M5 12.859a10 10 0 0 1 14 0" />
+  <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><svg
+  class="lucide lucide-zap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol></svg>
 <div class="grao" aria-hidden="true"></div>
 
 <header>
@@ -195,7 +535,7 @@
         <h1>A tela do seu carro<br>virou <em>cinema</em></h1>
         <p class="sub">YouTube, filmes, séries e canais direto na central do carro. Instale, conecte o celular e pronto.</p>
         <div class="acoes">
-          <a class="btn" href="#baixar">Testar 3 dias grátis</a>
+          <a class="btn" href="#baixar"><svg class="ico btn-ico"><use href="#i-gift"/></svg> Testar 3 dias grátis</a>
           <a class="btn fantasma" href="#como">Como funciona</a>
         </div>
         <p class="miudo">Sem cadastro. Sem cartão para testar.</p>
@@ -204,16 +544,16 @@
       <div class="painel" aria-hidden="true">
         <div class="volante"></div>
         <div class="orbita">
-          <div class="ic" style="--i:0;--cor:#ff0033;--r:-8deg;--fx:0.07;--fy:0.3"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l8 5-8 5z" fill="#fff"/></svg></div><span>YouTube</span></div>
-          <div class="ic" style="--i:1;--cor:#2563eb;--r:6deg;--fx:0.12;--fy:0.8"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-4 4 4 3-4 4 4 3-4"/></svg></div><span>Filmes</span></div>
-          <div class="ic" style="--i:2;--cor:#8b5cf6;--r:8deg;--fx:0.93;--fy:0.26"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="15" height="11" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/><path d="M9 10l4 2.5L9 15z" fill="#fff"/></svg></div><span>Séries</span></div>
-          <div class="ic" style="--i:3;--cor:#16a34a;--r:-6deg;--fx:0.89;--fy:0.8"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 3l4 5 4-5"/></svg></div><span>Canais</span></div>
-          <div class="ic" style="--i:4;--cor:#f59e0b;--r:0deg;--fx:0.7;--fy:-0.02"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-2 11H7z"/><path d="M7 9a3 3 0 0 1 3-4 3 3 0 0 1 4 0 3 3 0 0 1 3 4"/><path d="M10 9l.5 11M14 9l-.5 11"/></svg></div><span>Pipoca</span></div>
+          <div class="ic" style="--i:0;--cor:#ff0033;--r:-8deg;--fx:0.07;--fy:0.3"><div class="bola"><svg class="ico"><use href="#i-circle-play"/></svg></div><span>YouTube</span></div>
+          <div class="ic" style="--i:1;--cor:#2563eb;--r:6deg;--fx:0.12;--fy:0.8"><div class="bola"><svg class="ico"><use href="#i-clapperboard"/></svg></div><span>Filmes</span></div>
+          <div class="ic" style="--i:2;--cor:#8b5cf6;--r:8deg;--fx:0.93;--fy:0.26"><div class="bola"><svg class="ico"><use href="#i-list-video"/></svg></div><span>Séries</span></div>
+          <div class="ic" style="--i:3;--cor:#16a34a;--r:-6deg;--fx:0.89;--fy:0.8"><div class="bola"><svg class="ico"><use href="#i-radio-tower"/></svg></div><span>Canais</span></div>
+          <div class="ic" style="--i:4;--cor:#f59e0b;--r:0deg;--fx:0.7;--fy:-0.02"><div class="bola"><svg class="ico"><use href="#i-popcorn"/></svg></div><span>Pipoca</span></div>
         </div>
         <div class="central">
           <div class="tela">
             <div class="cena on"><img src="/img/central-menu.webp" alt=""></div>
-            <div class="cena filme"><b>▶ SEU FILME AQUI</b><div class="barra"></div></div>
+            <div class="cena filme"><b><svg class="ico btn-ico"><use href="#i-play"/></svg> SEU FILME AQUI</b><div class="barra"></div></div>
             <div class="dedo"></div>
           </div>
         </div>
@@ -226,22 +566,41 @@
     YouTube<span>●</span>Filmes<span>●</span>Séries<span>●</span>Canais ao vivo<span>●</span>Tela cheia<span>●</span>
   </div></div>
 
+
+  <section id="historia">
+    <h2 class="revela">O carro <em>parado</em><br>virou a sua sala</h2>
+    <div class="cap revela">
+      <div class="mini"><div class="t"><div class="yt"><i style="--n:0;--g:linear-gradient(135deg,#ff6a3d,#7a1020)"></i><i style="--n:1;--g:linear-gradient(135deg,#3dc9ff,#123a7a)" class=sel></i><i style="--n:2;--g:linear-gradient(135deg,#ffd23d,#7a4a10)"></i><i style="--n:3;--g:linear-gradient(135deg,#7bff6a,#10502a)"></i><i style="--n:4;--g:linear-gradient(135deg,#ff3dbb,#5a1070)"></i><i style="--n:5;--g:linear-gradient(135deg,#a3a3ff,#25255a)"></i></div></div></div>
+      <div><div class="quando">Na porta da escola</div><h3>O YouTube na tela grande</h3>
+        <p>Aqueles 20 minutos esperando passam rápido: o vídeo que você ia ver no celular aparece inteiro na central, com som no alto-falante do carro. As crianças entram e já querem continuar.</p></div>
+    </div>
+    <div class="cap revela">
+      <div class="mini" style="--brilho:#16a34a66"><div class="t"><div class="tv"><div class="campo"></div><div class="bolinha"></div><span class="vivo">AO VIVO</span><span class="placar">1 × 0</span><span class="canal">Canal 07 · Esporte</span></div></div></div>
+      <div><div class="quando">Na hora do jogo</div><h3>A TV ao vivo no carro</h3>
+        <p>O jogo começou e você ainda está fora de casa. Para o carro, abre os canais e assiste ao vivo. Na estrada, deixe só o som: vira um rádio com narração.</p></div>
+    </div>
+    <div class="cap revela">
+      <div class="mini" style="--brilho:#8b5cf666"><div class="t"><div class="se"><div class="capa"><b>SUA<br>SÉRIE</b></div><ul><li style="--n:0;--p:100%"></li><li style="--n:1;--p:100%"></li><li style="--n:2;--p:46%"></li><li style="--n:3;--p:0%"></li><li style="--n:4;--p:0%"></li></ul></div></div></div>
+      <div><div class="quando">Na parada da viagem</div><h3>Filmes e séries de onde parou</h3>
+        <p>No almoço da estrada ou esperando alguém, o episódio continua na central, com capas, temporadas e o ponto em que você parou.</p></div>
+    </div>
+  </section>
   <section id="como">
     <h2 class="revela">Em <em>3 passos</em><br>está na central</h2>
     <div class="passos">
-      <div class="passo revela"><h3>Baixe o CarVa</h3><p>Toque em "Baixar" nesta página, no seu celular Android, e instale.</p></div>
-      <div class="passo revela"><h3>Libere no carro</h3><p>O app mostra cada toque com foto. Uma vez só, leva 1 minuto.</p></div>
-      <div class="passo revela"><h3>Conecte e assista</h3><p>Ligue o celular no carro e abra o CarVa na tela da central.</p></div>
+      <div class="passo revela"><svg class="ico passo-ico"><use href="#i-download"/></svg><h3>Baixe o CarVa</h3><p>Toque em "Baixar" nesta página, no seu celular Android, e instale.</p></div>
+      <div class="passo revela"><svg class="ico passo-ico"><use href="#i-shield-check"/></svg><h3>Libere no carro</h3><p>O app mostra cada toque com foto. Uma vez só, leva 1 minuto.</p></div>
+      <div class="passo revela"><svg class="ico passo-ico"><use href="#i-car-front"/></svg><h3>Conecte e assista</h3><p>Ligue o celular no carro e abra o CarVa na tela da central.</p></div>
     </div>
   </section>
 
   <section>
     <h2 class="revela">Tudo na <em>tela grande</em></h2>
     <div class="lista">
-      <div class="revela"><b>YouTube</b>Vídeos em tela cheia, com busca.</div>
-      <div class="revela"><b>Filmes e séries</b>Da sua lista IPTV, com capas e episódios.</div>
-      <div class="revela"><b>Canais</b>TV ao vivo para a espera ou a viagem.</div>
-      <div class="revela"><b>Controles</b>Pausar, voltar, avançar, volume e áudio.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-monitor-play"/></svg><b>YouTube</b>Vídeos em tela cheia, com busca.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-film"/></svg><b>Filmes e séries</b>Da sua lista IPTV, com capas e episódios.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-tv"/></svg><b>Canais</b>TV ao vivo para a espera ou a viagem.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-sparkles"/></svg><b>Controles</b>Pausar, voltar, avançar, volume e áudio.</div>
     </div>
   </section>
 
@@ -249,7 +608,7 @@
     <h2 class="revela">Baixe e teste <em>grátis</em></h2>
     <div class="caixa revela">
       <div class="baixar-box">
-        <a class="btn" href="/CarVa.apk" download>⬇ Baixar o CarVa (Android)</a>
+        <a class="btn" href="/CarVa.apk" download><svg class="ico btn-ico"><use href="#i-download"/></svg> Baixar o CarVa (Android)</a>
         <ol>
           <li>Abra o arquivo baixado e toque em <b>Instalar</b>. Se o celular pedir, toque em <b>Configurações</b> e permita.</li>
           <li>Abra o CarVa: o teste de <b>3 dias grátis</b> começa sozinho.</li>
