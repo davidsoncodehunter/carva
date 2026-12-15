@@ -129,6 +129,8 @@
   .plano:hover{transform:translateY(-2px)}
   .plano.on{border-color:var(--vermelho);box-shadow:0 0 30px var(--vermelho-sombra)}
   .plano small{display:block;color:var(--cinza);font-size:13px;font-weight:600}
+  .plano{position:relative}
+  .plano .selo{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;white-space:nowrap}
   .plano .de{display:block;color:var(--cinza);font-size:14px;min-height:18px}
   .oferta{margin:-8px 0 20px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--vermelho) 14%,#000);
     border:1px solid color-mix(in srgb,var(--vermelho) 45%,transparent);font-weight:700;text-align:center;line-height:1.4}
@@ -688,8 +690,8 @@
         <input id="r" maxlength="9" autocomplete="off" placeholder="ABCD-1234" style="width:100%;font:600 18px var(--corpo);letter-spacing:.1em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:14px;color:#fff;padding:10px">
         <label>Escolha o plano</label>
         <div class="planos">
-          <div class="plano on" data-plano="anual"><small>1 ano</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
-          <div class="plano" data-plano="vitalicia"><small>Para sempre</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>paga uma vez</small></div>
+          <div class="plano on" data-plano="anual"><span class="selo">Mais escolhido</span><small>1 ano</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
+          <div class="plano" data-plano="vitalicia"><small>Para sempre</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>= 3 anos, paga uma vez</small></div>
         </div>
         <p class="oferta" id="oferta" style="display:none"></p>
         <button id="pagar" class="btn" disabled>Pagamento em breve</button>
