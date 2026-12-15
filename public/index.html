@@ -774,6 +774,16 @@
     document.getElementById(alvo)?.scrollIntoView({behavior: 'instant', block: 'start'}), 50));
   if (campo.value) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'block'; }
   if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
+  // Conta o clique no link de quem indicou (uma vez por navegador) e, na página de
+  // pagamento, já marca quem indicou este celular.
+  if (q.get('r') && !localStorage.getItem('carva_clique')) {
+    localStorage.setItem('carva_clique', '1');
+    fetch('/api/clique?r=' + encodeURIComponent(q.get('r').toUpperCase())).catch(() => {});
+  }
+  if (campo.value && localStorage.getItem('carva_r')) {
+    fetch('/api/indicar', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({c: campo.value, r: localStorage.getItem('carva_r')})}).catch(() => {});
+  }
   document.getElementById('r').value = localStorage.getItem('carva_r') || '';
   // Preço deste celular: especial até 3 dias depois do teste, depois o cheio.
   let fora = false;   // visitante fora do Brasil: preço em dólar (Stripe)

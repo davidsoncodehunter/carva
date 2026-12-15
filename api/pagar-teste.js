@@ -12,6 +12,9 @@ module.exports = async (req, res) => {
   const c = limpar(corpo.c);
   const plano = corpo.plano === "vitalicia" ? "vitalicia" : "anual";
   if (!codigoValido(c)) return res.status(400).send("Código do celular inválido. Ele é como ABCD-1234.");
+  // Só os celulares de teste do dono. Sem isso, qualquer um se liberaria de graça.
+  const permitidos = (process.env.TESTE_CODIGOS || "A275-30CD,9A24-D26E").split(",").map(limpar);
+  if (!permitidos.includes(c)) return res.status(403).send("Pagamento de teste só nos celulares de teste.");
   const r = limpar(corpo.r);
   try {
     const antes = await buscar(c);
