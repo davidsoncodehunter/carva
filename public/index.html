@@ -776,11 +776,14 @@
   if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
   document.getElementById('r').value = localStorage.getItem('carva_r') || '';
   // Preço deste celular: especial até 3 dias depois do teste, depois o cheio.
-  const reais = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
+  let fora = false;   // visitante fora do Brasil: preço em dólar (Stripe)
+  const reais = (c) => fora ? 'US$ ' + (c / 100).toFixed(2) : 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
   async function carregarPreco() {
     if (!campo.value) return;
     try {
       const p = await (await fetch('/api/preco?c=' + encodeURIComponent(campo.value))).json();
+      fora = !!p.pais && p.pais !== 'BR' && pgStripe;
+      if (fora) { p.anual = p.usd.anual; p.vitalicia = p.usd.vitalicia; p.cheio = p.usd.cheio; }
       document.getElementById('pA').textContent = reais(p.anual);
       document.getElementById('pV').textContent = reais(p.vitalicia);
       document.getElementById('mesA').textContent = 'menos de ' + reais(Math.ceil(p.anual / 12 / 10) * 10) + ' por mês';
@@ -800,6 +803,7 @@
       } else { of.style.display = 'none'; document.getElementById('deA').textContent = document.getElementById('deV').textContent = ''; }
     } catch (e) {}
   }
+  let pgStripe = false, pgReal = false;
   carregarPreco(); campo.addEventListener('change', carregarPreco);
   if (campo.value) document.getElementById('fixo')?.remove();   // na página de pagamento, sem botão de baixar por cima
 
@@ -808,11 +812,16 @@
     campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
   });
   fetch('/api/config').then(r => r.json()).then(cfg => {
+    pgStripe = cfg.stripe; pgReal = cfg.mp || cfg.stripe;
+    carregarPreco();
+    const b = document.getElementById('pagar');
+    if (pgReal) { b.disabled = false; b.textContent = 'Pagar'; return; }
     if (!cfg.teste) return;
     document.getElementById('avisoTeste').style.display = 'inline-block';
-    const b = document.getElementById('pagar'); b.disabled = false; b.textContent = 'Pagar (teste)';
+    b.disabled = false; b.textContent = 'Pagar (teste)';
   }).catch(() => {});
   let plano = 'anual';
+  if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
   document.querySelectorAll('#compra .plano').forEach(el => el.onclick = () => {
     document.querySelectorAll('#compra .plano').forEach(x => x.classList.remove('on'));
     el.classList.add('on'); plano = el.dataset.plano;
@@ -820,6 +829,12 @@
   document.getElementById('pagar').onclick = async (e) => {
     const erro = document.getElementById('erro'); erro.textContent = ''; e.target.disabled = true;
     try {
+      if (pgReal) {   // pagamento de verdade: abre o Mercado Pago (Brasil) ou o Stripe (fora)
+        const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({c: campo.value, plano, r: document.getElementById('r').value})});
+        if (!r.ok) throw new Error(await r.text());
+        location.href = (await r.json()).url; return;
+      }
       const r = await fetch('/api/pagar-teste', {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({c: campo.value, plano, r: document.getElementById('r').value})});
       if (!r.ok) throw new Error(await r.text());

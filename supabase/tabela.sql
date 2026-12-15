@@ -11,3 +11,9 @@ create table if not exists public.licencas (
 );
 -- Ninguém de fora lê nem escreve: só a loja, com a chave de serviço.
 alter table public.licencas enable row level security;
+
+-- Pagamento real (Mercado Pago e Stripe). Rodar uma vez no SQL Editor.
+alter table public.licencas add column if not exists valor         integer;   -- centavos
+alter table public.licencas add column if not exists moeda         text;      -- BRL | USD
+alter table public.licencas add column if not exists via           text;      -- mercadopago | stripe
+alter table public.licencas add column if not exists pagamento_id  text;      -- evita liberar duas vezes
