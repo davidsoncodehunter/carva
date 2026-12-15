@@ -10,6 +10,23 @@
 <meta property="og:description" content="YouTube, filmes e séries na central do carro. Teste 3 dias grátis.">
 <meta property="og:image" content="/img/central-menu.webp">
 <link rel="icon" href="/img/logo.svg">
+<link rel="alternate" hreflang="pt" href="https://www.carvaapp.site/">
+<link rel="alternate" hreflang="en" href="https://www.carvaapp.site/en">
+<link rel="alternate" hreflang="es" href="https://www.carvaapp.site/es">
+<script>
+  // Abre o site na língua do celular (português, espanhol ou inglês). A escolha
+  // feita no rodapé vale mais. Só a página em português redireciona.
+  (function () {
+    try {
+      if (document.documentElement.lang !== 'pt-BR') return;
+      var l = (navigator.language || 'pt').toLowerCase();
+      var lang = localStorage.getItem('carva_idioma') || (l.indexOf('pt') === 0 ? 'pt' : l.indexOf('es') === 0 ? 'es' : 'en');
+      if (lang === 'pt') return;
+      var h = location.pathname.indexOf('/baixar') === 0 ? '#baixar' : location.hash;
+      location.replace('/' + lang + location.search + h);
+    } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -130,6 +147,7 @@
   .plano.on{border-color:var(--vermelho);box-shadow:0 0 30px var(--vermelho-sombra)}
   .plano small{display:block;color:var(--cinza);font-size:13px;font-weight:600}
   .plano{position:relative}
+  .idiomas a{color:inherit;text-decoration:underline;margin:0 2px}
   .plano .selo{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;white-space:nowrap}
   .plano .de{display:block;color:var(--cinza);font-size:14px;min-height:18px}
   .oferta{margin:-8px 0 20px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--vermelho) 14%,#000);
@@ -719,7 +737,7 @@
 
 <a class="btn fixo some" id="fixo" href="#baixar"><svg class="ico btn-ico"><use href="#i-download"/></svg> Baixar grátis</a>
 
-<footer>CarVa · YouTube é marca do Google. O CarVa não é ligado ao Google nem ao YouTube.<br>Não assista vídeos enquanto dirige.</footer>
+<footer>CarVa · YouTube é marca do Google. O CarVa não é ligado ao Google nem ao YouTube.<br>Não assista vídeos enquanto dirige.<br><span class="idiomas"><a href="/" onclick="localStorage.setItem('carva_idioma','pt')">Português</a> · <a href="/en" onclick="localStorage.setItem('carva_idioma','en')">English</a> · <a href="/es" onclick="localStorage.setItem('carva_idioma','es')">Español</a></span></footer>
 
 <script>
   // Luzes da estrada passando (só enfeite).

@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CarVa · YouTube, películas y series en la pantalla de tu auto</title>
+<meta name="description" content="Instala CarVa en tu Android y mira YouTube, películas, series y canales en la pantalla del auto. 3 días gratis.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="CarVa · la pantalla de tu auto ahora es un cine">
+<meta property="og:description" content="YouTube, películas y series en la pantalla del auto. Prueba 3 días gratis.">
+<meta property="og:image" content="/img/central-menu.webp">
+<link rel="icon" href="/img/logo.svg">
+<link rel="alternate" hreflang="pt" href="https://www.carvaapp.site/">
+<link rel="alternate" hreflang="en" href="https://www.carvaapp.site/en">
+<link rel="alternate" hreflang="es" href="https://www.carvaapp.site/es">
+<script>
+  // Abre o site na língua do celular (português, espanhol ou inglês). A escolha
+  // feita no rodapé vale mais. Só a página em português redireciona.
+  (function () {
+    try {
+      if (document.documentElement.lang !== 'pt-BR') return;
+      var l = (navigator.language || 'pt').toLowerCase();
+      var lang = localStorage.getItem('carva_idioma') || (l.indexOf('pt') === 0 ? 'pt' : l.indexOf('es') === 0 ? 'es' : 'en');
+      if (lang === 'pt') return;
+      var h = location.pathname.indexOf('/baixar') === 0 ? '#baixar' : location.hash;
+      location.replace('/' + lang + location.search + h);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#000; --tinta:#0a0b0f; --vidro:#14161d; --linha:#262a35;
+    --vermelho:#ff0033; --vermelho-sombra:rgba(255,0,51,.45);
+    --texto:#f3f3f5; --cinza:#9aa0ad; --verde:#2fe07a;
+    --display:'Anton', Impact, sans-serif; --corpo:'Manrope', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--preto);color:var(--texto);font-family:var(--corpo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .grao{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---------- topo ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(16px,4vw,40px);background:linear-gradient(#000c,#0000)}
+  .marca{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:26px;letter-spacing:.04em;text-decoration:none}
+  .marca img{width:34px;height:34px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;
+    font:800 17px var(--corpo);color:#fff;background:var(--vermelho);border-radius:999px;padding:16px 28px;
+    box-shadow:0 10px 40px var(--vermelho-sombra);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+  .btn{-webkit-tap-highlight-color:transparent;user-select:none;outline:none}
+  .btn:focus-visible{box-shadow:0 0 0 3px #000,0 0 0 5px #fff}
+  .plano{-webkit-tap-highlight-color:transparent}
+  .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 50px var(--vermelho-sombra)}
+  .btn:active{transform:scale(.97);transition-duration:.08s}
+  @media (hover:none){.btn:hover{transform:none;box-shadow:0 10px 40px var(--vermelho-sombra)}}
+  .btn.peq{padding:10px 18px;font-size:14px;box-shadow:none}
+  .btn.fantasma{background:transparent;border:2px solid var(--linha);box-shadow:none}
+  .btn:disabled{opacity:.45;cursor:default;transform:none}
+
+  /* ---------- herói: estrada à noite + painel ---------- */
+  .heroi{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 16px 40px;overflow:hidden;isolation:isolate}
+  .estrada{position:absolute;inset:0;z-index:-2;background:
+      radial-gradient(120% 70% at 50% 110%, #1a0208 0%, #000 60%)}
+  .luzes{position:absolute;inset:0;z-index:-1;perspective:600px;overflow:hidden}
+  .luzes i{position:absolute;left:50%;top:48%;width:3px;height:90px;border-radius:3px;opacity:0;
+    background:linear-gradient(#fff0,#ffd9a8);transform-origin:top center;animation:passa 2.4s linear infinite}
+  .luzes i.r{background:linear-gradient(#fff0,var(--vermelho))}
+  @keyframes passa{
+    0%{opacity:0;transform:translate(var(--x0),0) rotate(var(--g)) scaleY(.2)}
+    15%{opacity:.9}
+    100%{opacity:0;transform:translate(var(--x1),60vh) rotate(var(--g)) scaleY(2.4)}}
+
+  .titulo{text-align:center;max-width:980px}
+  .selo{display:inline-block;font:800 12px var(--corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho);
+    border:1px solid #ff003355;border-radius:999px;padding:7px 14px;margin-bottom:18px;background:#ff00330d}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,9vw,112px);line-height:.92;letter-spacing:.01em;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--vermelho);text-shadow:0 0 40px var(--vermelho-sombra)}
+  .sub{color:var(--cinza);font-size:clamp(16px,2.2vw,20px);margin:18px auto 26px;max-width:620px;line-height:1.5}
+  .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .miudo{color:var(--cinza);font-size:13px;margin-top:12px}
+
+  /* painel do carro com a central que "pula" */
+  .painel{position:relative;width:min(920px,96vw);margin:46px auto 0;aspect-ratio:16/7}
+  .painel::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-6%;height:58%;border-radius:50% 50% 0 0/80% 80% 0 0;
+    background:linear-gradient(#15171e,#050507 70%);box-shadow:inset 0 2px 0 #2b2f3a}
+  .central{position:absolute;left:50%;bottom:16%;width:62%;aspect-ratio:16/9;translate:-50% 0;
+    border-radius:18px;padding:10px;background:#050608;border:1px solid #2a2e39;
+    box-shadow:0 0 0 6px #0c0d12,0 30px 80px #000,0 0 90px var(--vermelho-sombra);
+    animation:pula 1.1s cubic-bezier(.2,1.5,.4,1) .35s both, respira 5s ease-in-out 1.6s infinite}
+  @keyframes pula{0%{transform:translateY(80px) scale(.6) rotateX(30deg);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes respira{50%{box-shadow:0 0 0 6px #0c0d12,0 30px 80px #000,0 0 140px var(--vermelho-sombra)}}
+  .tela{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:#000}
+  .cena{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+  .cena.on{opacity:1}
+  .cena img{width:100%;height:100%;object-fit:cover}
+  .cena.filme{display:grid;place-items:center;background:
+      radial-gradient(60% 80% at 30% 40%,#ff7a1a55,transparent 60%),
+      radial-gradient(50% 70% at 75% 60%,#3b5bff55,transparent 60%),#07070b}
+  .cena.filme b{font:400 clamp(18px,3vw,30px) var(--display);letter-spacing:.06em}
+  .barra{position:absolute;left:6%;right:6%;bottom:8%;height:4px;border-radius:4px;background:#ffffff22}
+  .barra::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--vermelho);border-radius:4px;animation:toca 4s linear infinite}
+  @keyframes toca{to{width:100%}}
+  .dedo{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #fff;opacity:0;pointer-events:none;
+    left:36%;top:46%;animation:toque 4.8s ease-in-out 2s infinite}
+  @keyframes toque{0%,55%{opacity:0;transform:scale(1.6)}62%{opacity:.9;transform:scale(1)}72%{opacity:0;transform:scale(.7)}100%{opacity:0}}
+  .volante{position:absolute;left:4%;bottom:-2%;width:26%;aspect-ratio:1;border-radius:50%;
+    border:16px solid #0d0e13;box-shadow:inset 0 0 0 2px #23262f,0 0 0 2px #23262f}
+
+  /* ---------- seções ---------- */
+  section{padding:clamp(70px,10vw,120px) clamp(16px,5vw,48px);max-width:1120px;margin:0 auto}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,6vw,64px);line-height:.95;text-transform:uppercase;margin-bottom:28px}
+  h2 em{font-style:normal;color:var(--vermelho)}
+  .revela{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .revela.vis{opacity:1;transform:none}
+
+  .faixa{border-block:1px solid var(--linha);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--tinta)}
+  .faixa div{display:inline-block;animation:rola 26s linear infinite;font:400 26px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#cfd2da}
+  .faixa span{color:var(--vermelho);margin:0 22px}
+  @keyframes rola{to{transform:translateX(-50%)}}
+
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:p}
+  .passo{position:relative;background:var(--vidro);border:1px solid var(--linha);border-radius:22px;padding:26px 24px 28px}
+  .passo::before{counter-increment:p;content:counter(p);font:400 64px/1 var(--display);color:var(--vermelho);opacity:.9;display:block;margin-bottom:10px}
+  .passo h3{font-size:20px;margin-bottom:8px}
+  .passo p{color:var(--cinza);line-height:1.5}
+
+  .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .lista div{padding:20px;border-radius:18px;background:linear-gradient(160deg,#15171e,#0b0c10);border:1px solid var(--linha);font-weight:600}
+  .lista div b{display:block;font:400 30px var(--display);color:var(--vermelho);margin-bottom:4px}
+
+  /* compra */
+  #comprar{scroll-margin-top:80px}
+  .caixa{background:var(--vidro);border:1px solid var(--linha);border-radius:28px;padding:clamp(22px,4vw,40px);max-width:620px;margin:0 auto;
+    box-shadow:0 30px 100px #000}
+  .aviso{display:inline-block;background:#ffcc0020;color:#ffd84d;border:1px solid #ffcc0055;border-radius:999px;font-size:12px;font-weight:800;padding:6px 12px;margin-bottom:14px}
+  label{display:block;color:var(--cinza);font-size:14px;margin:18px 0 8px}
+  #c{width:100%;font:400 34px var(--display);letter-spacing:.12em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:16px;color:#fff;padding:12px}
+  #c:focus{outline:none;border-color:var(--vermelho)}
+  .planos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 22px}
+  .plano{cursor:pointer;border:2px solid var(--linha);border-radius:18px;padding:18px 14px;text-align:center;background:#000;transition:border-color .2s,transform .2s}
+  .plano:hover{transform:translateY(-2px)}
+  .plano.on{border-color:var(--vermelho);box-shadow:0 0 30px var(--vermelho-sombra)}
+  .plano small{display:block;color:var(--cinza);font-size:13px;font-weight:600}
+  .plano{position:relative}
+  .idiomas a{color:inherit;text-decoration:underline;margin:0 2px}
+  .plano .selo{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .plano .de{display:block;color:var(--cinza);font-size:14px;min-height:18px}
+  .oferta{margin:-8px 0 20px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--vermelho) 14%,#000);
+    border:1px solid color-mix(in srgb,var(--vermelho) 45%,transparent);font-weight:700;text-align:center;line-height:1.4}
+  .oferta b{color:#fff;font-variant-numeric:tabular-nums}
+
+  .plano strong{display:block;font:400 clamp(26px,7vw,34px) var(--display);margin:4px 0;white-space:nowrap}
+  #pagar{width:100%}
+  #erro{color:#ff6b81;margin-top:12px;min-height:20px;font-weight:600}
+  #fim{display:none;text-align:center}
+  #fim .ok{font:400 80px/1 var(--display);color:var(--verde)}
+  .dica{color:var(--cinza);font-size:14px;line-height:1.5;margin-top:14px;text-align:center}
+
+  .baixar-box{display:grid;gap:12px;margin-top:8px}
+  .baixar-box ol{color:var(--cinza);line-height:1.7;padding-left:20px}
+
+  details{border-bottom:1px solid var(--linha);padding:18px 0}
+  summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none}
+  summary::after{content:"+";float:right;color:var(--vermelho);font-size:22px}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--cinza);line-height:1.6;margin-top:10px}
+
+  footer{text-align:center;color:#5d6270;font-size:13px;padding:40px 16px 60px;line-height:1.6}
+  .fixo{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:30;transition:opacity .3s,transform .3s}
+  .fixo.some{opacity:0;transform:translateY(30px);pointer-events:none}
+
+
+  /* ícones que saem da central */
+  :root{--ease-out:cubic-bezier(.16,1,.3,1)}
+  .orbita{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .ic{position:absolute;left:50%;top:52%;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;
+    translate:-50% -50%;animation:sai 1s var(--ease-out) both, flutua 4.5s ease-in-out infinite;
+    animation-delay:calc(1.2s + var(--i)*90ms), calc(2.3s + var(--i)*300ms)}
+  .ic .bola{width:clamp(46px,7vw,70px);height:clamp(46px,7vw,70px);border-radius:20px;display:grid;place-items:center;
+    background:var(--cor);box-shadow:0 12px 34px color-mix(in srgb,var(--cor) 55%,transparent),inset 0 1px 0 #ffffff40}
+  .ic svg{width:56%;height:56%}
+  .ic span{font:800 clamp(10px,1.4vw,13px) var(--corpo);letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#000a;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+  @keyframes sai{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(-30deg)}
+    100%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1) rotate(var(--r))}}
+  @keyframes flutua{0%,100%{translate:-50% -50%}50%{translate:-50% calc(-50% - 10px)}}
+  .central::after{content:"";position:absolute;inset:-2px;border-radius:20px;border:2px solid var(--vermelho);opacity:0;
+    animation:onda 2.4s var(--ease-out) 1.1s infinite}
+  @keyframes onda{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+  @media (max-width:640px){ .ic .bola{width:44px;height:44px;border-radius:14px} .ic span{font-size:9px} }
+  /* segunda leva: sai da central quando a pessoa rola a página ou passa o mouse */
+  .ic.extra{animation:none;opacity:0}
+  .ic.extra.solta{animation:sai .9s var(--ease-out) both, flutua 4.5s ease-in-out infinite;
+    animation-delay:calc(var(--j)*110ms), calc(1s + var(--j)*300ms)}
+
+
+
+  /* ícones (Lucide) e acabamento premium */
+  .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .btn-ico{width:20px;height:20px;stroke-width:2.2}
+  .ic .bola{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--cor) 92%,#fff 8%),color-mix(in srgb,var(--cor) 55%,#000));
+    border:1px solid #ffffff30;backdrop-filter:blur(8px)}
+  .ic .bola::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#ffffff38,transparent 45%)}
+  .ic .bola .ico{width:46%;height:46%;max-height:46%;color:#fff;stroke-width:1.9;position:relative}
+  .lista div{position:relative;overflow:hidden;transition:transform .3s var(--ease-out),border-color .3s}
+  .lista div:hover{transform:translateY(-4px);border-color:#ff003366}
+  .lista .grande{display:block;width:40px;height:40px;padding:9px;border-radius:12px;color:var(--vermelho);
+    background:#ff003314;border:1px solid #ff003333;margin-bottom:14px;box-sizing:content-box}
+  .passo-ico{position:absolute;right:22px;top:26px;width:30px;height:30px;color:#ffffff55}
+  .passo{transition:transform .3s var(--ease-out),border-color .3s}
+  .passo:hover{transform:translateY(-4px);border-color:#ff003355}
+  .caixa,.passo,.lista div{background:linear-gradient(160deg,#16181f 0%,#0b0c10 100%);
+    box-shadow:inset 0 1px 0 #ffffff12,0 20px 60px #0008}
+  .cena.filme b{display:inline-flex;align-items:center;gap:10px}
+
+  /* manual */
+  .manual{display:grid;gap:14px;counter-reset:m}
+  .etapa{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:22px;border-radius:20px;
+    background:linear-gradient(160deg,#16181f,#0b0c10);border:1px solid var(--linha)}
+  .etapa::before{counter-increment:m;content:counter(m);display:grid;place-items:center;width:56px;height:56px;border-radius:16px;
+    font:400 30px var(--display);color:#fff;background:linear-gradient(150deg,#ff2a55,#a3001f);box-shadow:0 10px 30px var(--vermelho-sombra)}
+  .etapa h3{font-size:19px;margin:4px 0 6px}
+  .etapa p{color:var(--cinza);line-height:1.55}
+  .etapa img{display:block;width:min(320px,100%);border-radius:14px;margin-top:12px;border:1px solid var(--linha)}
+  /* história: cenas na central */
+  .cap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:clamp(60px,9vw,110px)}
+  .cap:nth-child(even) .mini{order:2}
+  .cap .quando{font:800 13px var(--corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho);margin-bottom:10px}
+  .cap h3{font:400 clamp(30px,4.6vw,48px)/1 var(--display);text-transform:uppercase;margin-bottom:14px}
+  .cap p{color:var(--cinza);font-size:18px;line-height:1.55}
+  .mini{position:relative;aspect-ratio:16/9;border-radius:18px;padding:8px;background:#050608;border:1px solid #2a2e39;
+    box-shadow:0 0 0 5px #0c0d12,0 30px 70px #000,0 0 70px var(--brilho,var(--vermelho-sombra));overflow:hidden}
+  .mini .t{position:relative;height:100%;border-radius:11px;overflow:hidden;background:#0b0c10}
+  .revela .mini{transform:perspective(900px) rotateY(-14deg) scale(.92);transition:transform 1s var(--ease-out)}
+  .cap:nth-child(even).revela .mini{transform:perspective(900px) rotateY(14deg) scale(.92)}
+  .revela.vis .mini{transform:none}
+  /* YouTube: grade de vídeos */
+  .yt{display:grid;grid-template-columns:repeat(3,1fr);gap:7%;padding:8%}
+  .yt i{position:relative;border-radius:8px;aspect-ratio:16/9;background:var(--g);opacity:0;transform:translateY(12px)}
+  .vis .yt i{animation:entra .6s var(--ease-out) forwards;animation-delay:calc(.25s + var(--n)*60ms)}
+  .yt i::after{content:"";position:absolute;inset:0;margin:auto;width:26%;aspect-ratio:1.4;border-radius:6px;background:#ff0033cc;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .yt i::before{content:"";position:absolute;inset:0;margin:auto;width:8%;aspect-ratio:.8;z-index:1;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+  .yt i.sel{outline:3px solid #fff;outline-offset:2px}
+  @keyframes entra{to{opacity:1;transform:none}}
+  /* TV ao vivo */
+  .tv{display:grid;place-items:center;height:100%;background:radial-gradient(80% 90% at 50% 60%,#0f7a3a 0%,#063019 55%,#020a05 100%)}
+  .tv .campo{position:absolute;inset:18% 10%;border:2px solid #ffffff55;border-radius:4px}
+  .tv .campo::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}
+  .tv .campo::after{content:"";position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:2px solid #ffffff55;border-radius:50%;translate:-50% -50%}
+  .tv .bolinha{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;left:20%;top:60%;animation:chute 3.2s var(--ease-out) infinite alternate}
+  @keyframes chute{to{transform:translate(min(28vw,260px),-60px)}}
+  .vivo{position:absolute;left:5%;top:7%;font:800 12px var(--corpo);background:var(--vermelho);padding:4px 9px;border-radius:6px;letter-spacing:.08em}
+  .vivo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;animation:pisca 1s steps(2) infinite}
+  @keyframes pisca{50%{opacity:0}}
+  .placar{position:absolute;right:5%;top:7%;font:400 18px var(--display);background:#000b;padding:3px 10px;border-radius:6px;letter-spacing:.06em}
+  .canal{position:absolute;left:5%;bottom:8%;font:800 13px var(--corpo);color:#ffffffcc}
+  /* Séries: capas e episódios */
+  .se{display:flex;gap:5%;padding:7% 6%;height:100%}
+  .se .capa{flex:0 0 30%;border-radius:10px;background:linear-gradient(160deg,#8b5cf6,#2b1460);position:relative;opacity:0;transform:scale(.9)}
+  .vis .se .capa{animation:entra .7s var(--ease-out) .3s forwards}
+  .se .capa b{position:absolute;left:10%;bottom:8%;font:400 clamp(14px,2vw,22px)/1 var(--display);letter-spacing:.04em}
+  .se ul{list-style:none;flex:1;display:grid;gap:9%;align-content:center}
+  .se li{height:16%;min-height:16px;border-radius:7px;background:#ffffff14;position:relative;overflow:hidden;opacity:0;transform:translateX(14px)}
+  .vis .se li{animation:entra .5s var(--ease-out) forwards;animation-delay:calc(.45s + var(--n)*80ms)}
+  .se li::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#8b5cf6aa}
+  @media (max-width:760px){ .cap{grid-template-columns:1fr} .cap:nth-child(even) .mini{order:0} }
+  @media (max-width:640px){
+    .heroi{padding-top:96px}
+    .painel{aspect-ratio:4/3.1;margin-top:64px}
+    .central{width:92%;bottom:22%}
+    .volante{display:none}
+  }
+  .fixo{white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .revela{opacity:1;transform:none}
+    .ic,.ic.extra{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Lucide icons, ISC license --><symbol id="i-badge-check" viewBox="0 0 24 24"><svg
+  class="lucide lucide-badge-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-car-front" viewBox="0 0 24 24"><svg
+  class="lucide lucide-car-front"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
+  <path d="M7 14h.01" />
+  <path d="M17 14h.01" />
+  <rect width="18" height="8" x="3" y="10" rx="2" />
+  <path d="M5 18v2" />
+  <path d="M19 18v2" /></symbol><symbol id="i-circle-play" viewBox="0 0 24 24"><svg
+  class="lucide lucide-circle-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polygon points="10 8 16 12 10 16 10 8" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clapperboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+  <path d="m6.2 5.3 3.1 3.9" />
+  <path d="m12.4 3.4 3.1 4" />
+  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><svg
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></symbol><symbol id="i-film" viewBox="0 0 24 24"><svg
+  class="lucide lucide-film"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M7 3v18" />
+  <path d="M3 7.5h4" />
+  <path d="M3 12h18" />
+  <path d="M3 16.5h4" />
+  <path d="M17 3v18" />
+  <path d="M17 7.5h4" />
+  <path d="M17 16.5h4" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><svg
+  class="lucide lucide-gift"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="3" y="8" width="18" height="4" rx="1" />
+  <path d="M12 8v13" />
+  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+  <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-list-video" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list-video"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12H3" />
+  <path d="M16 6H3" />
+  <path d="M12 18H3" />
+  <path d="m16 12 5 3-5 3v-6Z" /></symbol><symbol id="i-monitor-play" viewBox="0 0 24 24"><svg
+  class="lucide lucide-monitor-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z" />
+  <path d="M12 17v4" />
+  <path d="M8 21h8" />
+  <rect x="2" y="3" width="20" height="14" rx="2" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><svg
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <line x1="9" x2="9.01" y1="9" y2="9" /> <line x1="15" x2="15.01" y1="9" y2="9" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /> <circle cx="6" cy="18" r="3" /> <circle cx="18" cy="16" r="3" /></symbol><symbol id="i-popcorn" viewBox="0 0 24 24"><svg
+  class="lucide lucide-popcorn"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4" />
+  <path d="M10 22 9 8" />
+  <path d="m14 22 1-14" />
+  <path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z" /></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24"><svg
+  class="lucide lucide-radio-tower"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><svg
+  class="lucide lucide-smartphone"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><svg
+  class="lucide lucide-timer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-tv" viewBox="0 0 24 24"><svg
+  class="lucide lucide-tv"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
+  <polyline points="17 2 12 7 7 2" /></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><svg
+  class="lucide lucide-wifi"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20h.01" />
+  <path d="M2 8.82a15 15 0 0 1 20 0" />
+  <path d="M5 12.859a10 10 0 0 1 14 0" />
+  <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><svg
+  class="lucide lucide-zap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol></svg>
+<div class="grao" aria-hidden="true"></div>
+
+<header>
+  <a class="marca" href="#topo"><img src="/img/logo.svg" alt="">CARVA</a>
+  <a class="btn peq" href="#baixar"><svg class="ico btn-ico"><use href="#i-download"/></svg> Descargar gratis</a>
+</header>
+
+<main id="topo">
+  <div class="heroi">
+    <div class="estrada" aria-hidden="true"></div>
+    <div class="luzes" aria-hidden="true" id="luzes"></div>
+    <div>
+      <div class="titulo">
+        <span class="selo">Para celulares Android · Android Auto</span>
+        <h1>La pantalla de tu auto<br>ahora es <em>cine</em></h1>
+        <p class="sub">YouTube, películas, series y canales directo en la pantalla del auto. Instala, conecta el celular y listo.</p>
+        <div class="acoes">
+          <a class="btn" href="#baixar"><svg class="ico btn-ico"><use href="#i-gift"/></svg> Probar 3 días gratis</a>
+          <a class="btn fantasma" href="#como">Cómo funciona</a>
+        </div>
+        <p class="miudo">Sin registro. Sin tarjeta para probar.</p>
+      </div>
+
+      <div class="painel" aria-hidden="true">
+        <div class="volante"></div>
+        <div class="orbita">
+          <div class="ic" style="--i:0;--cor:#ff0033;--r:-8deg;--fx:0.07;--fy:0.3"><div class="bola"><svg class="ico"><use href="#i-circle-play"/></svg></div><span>YouTube</span></div>
+          <div class="ic" style="--i:1;--cor:#2563eb;--r:6deg;--fx:0.12;--fy:0.8"><div class="bola"><svg class="ico"><use href="#i-clapperboard"/></svg></div><span>Películas</span></div>
+          <div class="ic" style="--i:2;--cor:#8b5cf6;--r:8deg;--fx:0.93;--fy:0.26"><div class="bola"><svg class="ico"><use href="#i-list-video"/></svg></div><span>Series</span></div>
+          <div class="ic" style="--i:3;--cor:#16a34a;--r:-6deg;--fx:0.89;--fy:0.8"><div class="bola"><svg class="ico"><use href="#i-radio-tower"/></svg></div><span>Canales</span></div>
+          <div class="ic" style="--i:4;--cor:#ec4899;--r:-4deg;--fx:0.7;--fy:-0.02"><div class="bola"><svg class="ico"><use href="#i-smile"/></svg></div><span>Dibujos</span></div>
+          <div class="ic extra" style="--j:0;--cor:#eab308;--r:6deg;--fx:0.3;--fy:-0.03"><div class="bola"><svg class="ico"><use href="#i-trophy"/></svg></div><span>Fútbol</span></div>
+          <div class="ic extra" style="--j:1;--cor:#06b6d4;--r:-7deg;--fx:0.01;--fy:0.56"><div class="bola"><svg class="ico"><use href="#i-map"/></svg></div><span>Viaje</span></div>
+          <div class="ic extra" style="--j:2;--cor:#f97316;--r:7deg;--fx:0.99;--fy:0.53"><div class="bola"><svg class="ico"><use href="#i-armchair"/></svg></div><span>Comodidad</span></div>
+          <div class="ic extra" style="--j:3;--cor:#e11d48;--r:-3deg;--fx:0.5;--fy:1.0"><div class="bola"><svg class="ico"><use href="#i-music"/></svg></div><span>Música</span></div>
+        </div>
+        <div class="central">
+          <div class="tela">
+            <div class="cena on"><img src="/img/central-menu.webp" alt=""></div>
+            <div class="cena filme"><b><svg class="ico btn-ico"><use href="#i-play"/></svg> TU PELÍCULA AQUÍ</b><div class="barra"></div></div>
+            <div class="dedo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faixa" aria-hidden="true"><div>
+    YouTube<span>●</span>Películas<span>●</span>Series<span>●</span>Canales en vivo<span>●</span>Pantalla completa<span>●</span>
+    YouTube<span>●</span>Películas<span>●</span>Series<span>●</span>Canales en vivo<span>●</span>Pantalla completa<span>●</span>
+  </div></div>
+
+
+  <section id="historia">
+    <h2 class="revela">El auto <em>estacionado</em><br>ahora es tu sala</h2>
+    <div class="cap revela">
+      <div class="mini"><div class="t"><div class="yt"><i style="--n:0;--g:linear-gradient(135deg,#ff6a3d,#7a1020)"></i><i style="--n:1;--g:linear-gradient(135deg,#3dc9ff,#123a7a)" class=sel></i><i style="--n:2;--g:linear-gradient(135deg,#ffd23d,#7a4a10)"></i><i style="--n:3;--g:linear-gradient(135deg,#7bff6a,#10502a)"></i><i style="--n:4;--g:linear-gradient(135deg,#ff3dbb,#5a1070)"></i><i style="--n:5;--g:linear-gradient(135deg,#a3a3ff,#25255a)"></i></div></div></div>
+      <div><div class="quando">En la puerta de la escuela</div><h3>YouTube en la pantalla grande</h3>
+        <p>Esos 20 minutos de espera pasan volando: el video que ibas a ver en el celular aparece completo en la pantalla del auto, con sonido en los parlantes. Los niños suben y quieren seguir viendo.</p></div>
+    </div>
+    <div class="cap revela">
+      <div class="mini" style="--brilho:#16a34a66"><div class="t"><div class="tv"><div class="campo"></div><div class="bolinha"></div><span class="vivo">EN VIVO</span><span class="placar">1 × 0</span><span class="canal">Canal 07 · Deportes</span></div></div></div>
+      <div><div class="quando">A la hora del partido</div><h3>La TV en vivo en el auto</h3>
+        <p>Empezó el partido y todavía estás fuera de casa. Estaciona, abre los canales y míralo en vivo. En la ruta, deja solo el sonido: se vuelve una radio con relato.</p></div>
+    </div>
+    <div class="cap revela">
+      <div class="mini" style="--brilho:#8b5cf666"><div class="t"><div class="se"><div class="capa"><b>TU<br>SERIE</b></div><ul><li style="--n:0;--p:100%"></li><li style="--n:1;--p:100%"></li><li style="--n:2;--p:46%"></li><li style="--n:3;--p:0%"></li><li style="--n:4;--p:0%"></li></ul></div></div></div>
+      <div><div class="quando">En la parada del viaje</div><h3>Películas y series donde las dejaste</h3>
+        <p>En el almuerzo de la ruta o esperando a alguien, el episodio sigue en la pantalla del auto, con portadas, temporadas y el punto donde lo dejaste.</p></div>
+    </div>
+  </section>
+  <section id="baixar">
+    <h2 class="revela">Míralo en <em>tu auto</em><br>hoy, gratis</h2>
+    <div class="caixa revela">
+      <div class="baixar-box">
+        <a class="btn" href="/CarVa.apk" download><svg class="ico btn-ico"><use href="#i-download"/></svg> Descargar CarVa (Android)</a>
+        <ol>
+          <li>Abre el archivo descargado y toca <b>Instalar</b>. Si el celular lo pide, toca <b>Ajustes</b> y permítelo. En Samsung, si aparece <b>Bloqueador automático</b>, desactívalo en <b>Ajustes → Seguridad y privacidad</b> e instala.</li>
+          <li>Abre CarVa: la prueba de <b>3 días gratis</b> empieza sola.</li>
+          <li>En casa, con el Wi-Fi de casa y el auto apagado, sigue la configuración del auto dentro de la app. <a href="#manual" style="color:var(--vermelho)">Ver el paso a paso completo</a></li>
+        </ol>
+      </div>
+      <p class="dica">3 días con todo desbloqueado · sin registro · sin tarjeta<br>Para celulares Android con Android Auto.</p>
+    </div>
+  </section>
+
+  <section id="como">
+    <h2 class="revela">En <em>3 pasos</em><br>está en la pantalla</h2>
+    <div class="passos">
+      <div class="passo revela"><svg class="ico passo-ico"><use href="#i-download"/></svg><h3>Descarga CarVa</h3><p>Toca "Descargar" en esta página, en tu celular Android, e instálalo.</p></div>
+      <div class="passo revela"><svg class="ico passo-ico"><use href="#i-shield-check"/></svg><h3>Habilítalo para el auto</h3><p>La app muestra cada paso. Una sola vez, en casa, con Wi-Fi.</p></div>
+      <div class="passo revela"><svg class="ico passo-ico"><use href="#i-car-front"/></svg><h3>Conecta y mira</h3><p>Conecta el celular al auto y abre CarVa en la pantalla.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revela">Todo en la <em>pantalla grande</em></h2>
+    <div class="lista">
+      <div class="revela"><svg class="ico grande"><use href="#i-monitor-play"/></svg><b>YouTube</b>Videos en pantalla completa, con búsqueda.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-film"/></svg><b>Películas y series</b>De tu lista IPTV, con portadas y episodios.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-tv"/></svg><b>Canales</b>TV en vivo para la espera o el viaje.</div>
+      <div class="revela"><svg class="ico grande"><use href="#i-sparkles"/></svg><b>Controles</b>Pausar, retroceder, adelantar, volumen y audio.</div>
+    </div>
+  </section>
+
+
+
+  <section id="manual">
+    <h2 class="revela">Paso a paso <em>completo</em></h2>
+    <div class="manual">
+      <div class="etapa revela"><div><h3>Descarga en tu celular Android</h3><p>Abre <b>www.carvaapp.site</b> en el celular y toca <b>Descargar CarVa</b>. Llega un archivo llamado CarVa.apk.</p></div></div>
+      <div class="etapa revela"><div><h3>Instala</h3><p>Toca el archivo descargado y <b>Instalar</b>. Si el celular dice que no se permite, toca <b>Ajustes</b>, activa <b>Permitir de esta fuente</b> y vuelve. Solo la primera vez.</p><p style="margin-top:10px"><b>¿Samsung lo bloqueó?</b> Abre <b>Ajustes → Seguridad y privacidad → Bloqueador automático</b>, desactívalo, instala CarVa y después puedes volver a activarlo.</p></div></div>
+      <div class="etapa revela"><div><h3>Abre CarVa: empieza la prueba</h3><p>Los <b>3 días gratis</b> empiezan solos, sin registro y sin tarjeta.</p></div></div>
+      <div class="etapa revela"><div><h3>Prepara el celular (una sola vez, en casa)</h3><p><b>En casa, auto apagado, sin cable, con el Wi-Fi de casa.</b> No uses el Wi-Fi del auto. Abre CarVa e inicia la configuración del auto. La app muestra 3 pasos:</p>
+        <p style="margin-top:8px"><b>Paso 1.</b> Toca <b>Abrir</b>, luego <b>Información de software</b> y toca <b>7 veces</b> en <b>Número de compilación</b>. Si pide el <b>PIN, contraseña o patrón</b>, escribe el mismo que usas para desbloquear.</p>
+        <img src="/img/p1a.webp" alt="Acerca del teléfono: toca Información de software" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <img src="/img/p1b.webp" alt="Toca 7 veces Número de compilación" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <p style="margin-top:8px"><b>Paso 2.</b> Toca <b>Abrir</b>, desliza <b>bastante</b> hacia abajo (la lista es larga) hasta la parte <b>Depuración</b> y busca <b>Depuración inalámbrica</b>, justo debajo de Depuración USB. Actívala y toca <b>Permitir</b>. Puedes marcar "Permitir siempre en esta red": es solo el Wi-Fi de casa.</p>
+        <img src="/img/p2a.webp" alt="Opciones de desarrollador: Depuración inalámbrica" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <p style="margin-top:8px"><b>Paso 3.</b> Toca <b>Empezar</b>. En <b>Depuración inalámbrica</b>, toca <b>Vincular dispositivo con código de vinculación</b>. Se abre una ventanita con <b>6 números: ese es el código</b>. Déjala abierta (el tuyo será otro):</p><img src="/img/p3a.webp" alt="Pantalla con el código de vinculación de 6 números" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <p style="margin-top:12px"><b>3b.</b> Baja la barra de arriba del celular. En la notificación de CarVa, toca la flechita <b>⌄</b> y luego el botón para escribir los 6 números:</p><img src="/img/p3b.webp" alt="Notificación de CarVa con el botón para escribir los 6 números" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <p style="margin-top:12px"><b>3c.</b> Escribe los 6 números y toca <b>Enviar</b>:</p><img src="/img/p3c.webp" alt="Campo para escribir los 6 números y botón Enviar" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <p style="margin-top:12px"><b>3d.</b> El celular pregunta si quieres actualizar la app. Toca <b>Actualizar</b>:</p><img src="/img/p4a.webp" alt="Pregunta: quieres actualizar esta app" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px">
+        <p style="margin-top:12px"><b>3e.</b> Si aparece Google Play Protect, toca el botón para verificar la app, espera y luego toca <b>Instalar</b>:</p><img src="/img/p4b.webp" alt="Play Protect, botón verificar app" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px"><img src="/img/p4c.webp" alt="Play Protect, botón Instalar" loading="lazy" style="margin-top:8px;max-width:100%;border-radius:14px"></div></div>
+      <div class="etapa revela"><div><h3>Agrega tu lista (opcional)</h3><p>Para películas, series y canales, pega en la app el enlace de <b>tu</b> lista IPTV. Sin lista, YouTube ya funciona.</p></div></div>
+      <div class="etapa revela"><div><h3>Conecta al auto</h3><p>Conecta el celular al auto (cable o inalámbrico) y toca el ícono de <b>CarVa</b> en la pantalla.</p></div></div>
+      <div class="etapa revela"><div><h3>¿Versión nueva? Actualiza en la app</h3><p>Cuando salga una versión nueva, CarVa muestra un botón para actualizar. Tócalo y activa la <b>Depuración inalámbrica</b>: no necesitas código. <b>No la descargues de nuevo desde la web</b>: el auto dejaría de mostrar CarVa y tendrías que repetir la configuración del auto.</p></div></div>
+      <div class="etapa revela"><div><h3>¿Te gustó? Sigue usándolo</h3><p>Cuando quieras, toca el botón de comprar en la app. La web se abre con tu código, pagas y vuelves: se desbloquea solo.</p></div></div>
+    </div>
+  </section>
+  <section id="comprar">
+    <h2 class="revela">Sin prisa, <em>sin compromiso</em></h2>
+    <div class="caixa">
+      <div id="vitrine">
+        <p class="dica" style="font-size:17px;margin:0 0 18px;color:#d6d8de">Úsalo libremente por 3 días. Si te hace falta, sigues desde la misma app, con un precio que cabe en tu bolsillo. Si no te gusta, no pagas nada.</p>
+        <a class="btn" style="width:100%" href="#baixar"><svg class="ico btn-ico"><use href="#i-gift"/></svg> Empezar la prueba gratis</a>
+      </div>
+      <div id="compra" style="display:none">
+        <span class="aviso" id="avisoTeste" style="display:none">PRUEBA · no se cobra dinero</span>
+        <label for="c">Código de tu celular <span style="font-weight:400">(la app lo completa cuando tocas Comprar)</span></label>
+        <input id="c" maxlength="9" autocomplete="off" placeholder="ABCD-1234">
+        <label for="r">¿Quién te recomendó? <span style="font-weight:400">(opcional · el código del amigo)</span></label>
+        <input id="r" maxlength="9" autocomplete="off" placeholder="ABCD-1234" style="width:100%;font:600 18px var(--corpo);letter-spacing:.1em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:14px;color:#fff;padding:10px">
+        <label>Elige tu plan</label>
+        <div class="planos">
+          <div class="plano on" data-plano="anual"><span class="selo">Más elegido</span><small>1 año</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
+          <div class="plano" data-plano="vitalicia"><small>Para siempre</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>= 3 años, pagas una vez</small></div>
+        </div>
+        <p class="oferta" id="oferta" style="display:none"></p>
+        <button id="pagar" class="btn" disabled>Pago muy pronto</button>
+        <div id="erro"></div>
+        <p class="dica">Cuando pagues, vuelve a la app: se desbloquea sola. La licencia es para este celular.</p>
+      </div>
+      <div id="fim">
+        <div class="ok">✓</div>
+        <h2 style="margin:10px 0 8px">Pago confirmado</h2>
+        <p class="dica">Vuelve a la app CarVa. Se activa sola en unos segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revela">Preguntas</h2>
+    <details><summary>¿Necesito crear cuenta o contraseña?</summary><p>No. CarVa reconoce tu celular. Solo pagas y vuelves a la app.</p></details>
+    <details><summary>¿Las películas y canales vienen en la app?</summary><p>YouTube funciona al instante. Películas, series y canales vienen de tu lista IPTV: pegas su enlace en la app.</p></details>
+    <details><summary>¿Funciona inalámbrico?</summary><p>Sí, si tu auto tiene Android Auto inalámbrico o un adaptador. Con cable la imagen es más estable.</p></details>
+    <details><summary>¿Puedo pasarlo a otra persona?</summary><p>La licencia es de este celular. Envía el enlace a tu amigo: recibe 3 días gratis para probar.</p></details>
+    <details><summary>¿Gano algo recomendando?</summary><p>Sí. Cada amigo que compre con tu enlace o código te da <b>+1 mes gratis</b>, hasta 12 meses. Tu enlace está en la app.</p></details>
+    <details><summary>¿Es seguro mirar manejando?</summary><p>No mires mientras manejas. Úsalo con el auto estacionado o deja solo el sonido.</p></details>
+  </section>
+</main>
+
+<a class="btn fixo some" id="fixo" href="#baixar"><svg class="ico btn-ico"><use href="#i-download"/></svg> Descargar gratis</a>
+
+<footer>CarVa · YouTube es marca de Google. CarVa no está vinculado a Google ni a YouTube.<br>No mires videos mientras manejas.<br><span class="idiomas"><a href="/" onclick="localStorage.setItem('carva_idioma','pt')">Português</a> · <a href="/en" onclick="localStorage.setItem('carva_idioma','en')">English</a> · <a href="/es" onclick="localStorage.setItem('carva_idioma','es')">Español</a></span></footer>
+
+<script>
+  // Luzes da estrada passando (só enfeite).
+  const luzes = document.getElementById('luzes');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement('i');
+      const lado = i % 2 ? 1 : -1, ab = 8 + Math.random() * 40;
+      el.className = Math.random() < .35 ? 'r' : '';
+      el.style.setProperty('--x0', (lado * 4) + 'px');
+      el.style.setProperty('--x1', (lado * ab) + 'vw');
+      el.style.setProperty('--g', (-lado * (15 + ab)) + 'deg');
+      el.style.animationDelay = (Math.random() * 2.4).toFixed(2) + 's';
+      el.style.animationDuration = (1.8 + Math.random() * 1.4).toFixed(2) + 's';
+      luzes.appendChild(el);
+    }
+  }
+  // Ícones saem do centro da central e param em volta dela.
+  const painel = document.querySelector('.painel');
+  function posicionar() {
+    const w = painel.clientWidth, h = painel.clientHeight;
+    document.querySelectorAll('.ic').forEach(el => {
+      const fx = +getComputedStyle(el).getPropertyValue('--fx'), fy = +getComputedStyle(el).getPropertyValue('--fy');
+      // Nunca deixa o ícone sair da tela (celular estreito).
+      const r = painel.getBoundingClientRect(), meio = r.left + w / 2, folga = 38;
+      let tx = (fx - .5) * w;
+      tx = Math.max(folga - meio, Math.min(innerWidth - folga - meio, tx));
+      el.style.setProperty('--tx', tx.toFixed(0) + 'px');
+      el.style.setProperty('--ty', ((fy - .52) * h).toFixed(0) + 'px');
+    });
+  }
+  posicionar(); addEventListener('resize', posicionar);
+  // Segunda leva de ícones: sai ao rolar a página (ou ao passar o mouse na central).
+  const extras = [...document.querySelectorAll('.ic.extra')];
+  const soltar = (todos) => extras.forEach((el, j) => {
+    if (todos || scrollY > 30 + j * 70) el.classList.add('solta');
+  });
+  addEventListener('scroll', () => soltar(false), {passive: true});
+  painel.addEventListener('pointerenter', () => soltar(true), {once: true});
+  setTimeout(() => soltar(true), 9000);   // quem não rola também vê
+
+  // A central alterna menu -> "filme tocando".
+  const cenas = document.querySelectorAll('.cena'); let k = 0;
+  setInterval(() => { cenas[k].classList.remove('on'); k = (k + 1) % cenas.length; cenas[k].classList.add('on'); }, 4800);
+  // Seções aparecem ao rolar.
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('vis')), {threshold: .15});
+  document.querySelectorAll('.revela').forEach(el => io.observe(el));
+  // Botão fixo aparece depois do topo.
+  const fixo = document.getElementById('fixo');
+  addEventListener('scroll', () => fixo.classList.toggle('some', scrollY < innerHeight * .8 || scrollY > document.body.scrollHeight - innerHeight * 2.2), {passive: true});
+
+  // ----- compra -----
+  const q = new URLSearchParams(location.search);
+  const campo = document.getElementById('c');
+  campo.value = (q.get('c') || '').toUpperCase();
+  const alvo = campo.value ? 'comprar' : (location.pathname.startsWith('/baixar') ? 'baixar' : location.hash.slice(1));
+  if (alvo) addEventListener('load', () => setTimeout(() =>
+    document.getElementById(alvo)?.scrollIntoView({behavior: 'instant', block: 'start'}), 50));
+  if (campo.value) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'block'; }
+  if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
+  // Conta o clique no link de quem indicou (uma vez por navegador) e, na página de
+  // pagamento, já marca quem indicou este celular.
+  if (q.get('r') && !localStorage.getItem('carva_clique')) {
+    localStorage.setItem('carva_clique', '1');
+    fetch('/api/clique?r=' + encodeURIComponent(q.get('r').toUpperCase())).catch(() => {});
+  }
+  if (campo.value && localStorage.getItem('carva_r')) {
+    fetch('/api/indicar', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({c: campo.value, r: localStorage.getItem('carva_r')})}).catch(() => {});
+  }
+  document.getElementById('r').value = localStorage.getItem('carva_r') || '';
+  // Preço deste celular: especial até 3 dias depois do teste, depois o cheio.
+  let fora = false;   // visitante fora do Brasil: preço em dólar (Stripe)
+  const reais = (c) => fora ? 'US$ ' + (c / 100).toFixed(2) : 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
+  async function carregarPreco() {
+    if (!campo.value) return;
+    try {
+      const p = await (await fetch('/api/preco?c=' + encodeURIComponent(campo.value))).json();
+      fora = true;
+      if (fora) { p.anual = p.usd.anual; p.vitalicia = p.usd.vitalicia; p.cheio = p.usd.cheio; }
+      document.getElementById('pA').textContent = reais(p.anual);
+      document.getElementById('pV').textContent = reais(p.vitalicia);
+      document.getElementById('mesA').textContent = 'menos de ' + reais(Math.ceil(p.anual / 12 / 10) * 10) + ' al mes';
+      const of = document.getElementById('oferta');
+      if (p.especial && p.ate) {
+        document.getElementById('deA').textContent = reais(p.cheio.anual);
+        document.getElementById('deV').textContent = reais(p.cheio.vitalicia);
+        const fim = new Date(p.ate);
+        const tick = () => {
+          const ms = fim - Date.now();
+          if (ms <= 0) { of.textContent = 'El precio de prueba terminó.'; return carregarPreco(); }
+          const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+          of.innerHTML = 'Precio de prueba · termina en <b>' + (d ? d + 'd ' : '') + h + 'h ' + String(m).padStart(2, '0') + 'min</b><br><span style="font-weight:500;color:var(--cinza)">Después vuelve al precio normal.</span>';
+        };
+        tick(); clearInterval(window._of); window._of = setInterval(tick, 30000);
+        of.style.display = '';
+      } else { of.style.display = 'none'; document.getElementById('deA').textContent = document.getElementById('deV').textContent = ''; }
+    } catch (e) {}
+  }
+  let pgStripe = false, pgReal = false;
+  carregarPreco(); campo.addEventListener('change', carregarPreco);
+  if (campo.value) document.getElementById('fixo')?.remove();   // na página de pagamento, sem botão de baixar por cima
+
+  campo.addEventListener('input', () => {
+    let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
+    campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
+  });
+  fetch('/api/config').then(r => r.json()).then(cfg => {
+    pgStripe = cfg.stripe; pgReal = cfg.stripe;
+    carregarPreco();
+    const b = document.getElementById('pagar');
+    if (pgReal) { b.disabled = false; b.textContent = 'Pagar'; return; }
+    if (!cfg.teste) return;
+    document.getElementById('avisoTeste').style.display = 'inline-block';
+    b.disabled = false; b.textContent = 'Pagar (prueba)';
+  }).catch(() => {});
+  let plano = 'anual';
+  if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
+  document.querySelectorAll('#compra .plano').forEach(el => el.onclick = () => {
+    document.querySelectorAll('#compra .plano').forEach(x => x.classList.remove('on'));
+    el.classList.add('on'); plano = el.dataset.plano;
+  });
+  document.getElementById('pagar').onclick = async (e) => {
+    const erro = document.getElementById('erro'); erro.textContent = ''; e.target.disabled = true;
+    try {
+      if (pgReal) {   // pagamento de verdade: abre o Mercado Pago (Brasil) ou o Stripe (fora)
+        const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({c: campo.value, plano, forma: 'stripe', r: document.getElementById('r').value})});
+        if (!r.ok) throw new Error(await r.text());
+        location.href = (await r.json()).url; return;
+      }
+      const r = await fetch('/api/pagar-teste', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({c: campo.value, plano, r: document.getElementById('r').value})});
+      if (!r.ok) throw new Error(await r.text());
+      document.getElementById('compra').style.display = 'none';
+      document.getElementById('fim').style.display = 'block';
+    } catch (x) { erro.textContent = 'No funcionó. Inténtalo de nuevo.'; e.target.disabled = false; }
+  };
+</script>
+</body>
+</html>
