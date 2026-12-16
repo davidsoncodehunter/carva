@@ -769,8 +769,8 @@
       </div>
       <div id="fim">
         <div class="ok">✓</div>
-        <h2 style="margin:10px 0 8px">Pago confirmado</h2>
-        <p class="dica">Vuelve a la app CarVa. Se activa sola en unos segundos.</p>
+        <h2 style="margin:10px 0 8px" id="fimT">Pago confirmado</h2>
+        <p class="dica" id="fimP">Vuelve a la app CarVa. Se activa sola en unos segundos.</p>
       </div>
     </div>
   </section>
@@ -936,6 +936,17 @@
   }).catch(() => {});
   let plano = 'anual';
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
+  if (q.get('pago')) {
+    // Segundo caminho além do aviso do Mercado Pago: o site confere este pagamento
+    // com o Mercado Pago na hora e libera. Se o aviso já chegou, nada se repete.
+    const pid = q.get('payment_id') || q.get('collection_id');
+    if (pid && pid !== 'null') fetch('/api/webhook-mp?type=payment&data.id=' + encodeURIComponent(pid)).catch(() => {});
+    const st = q.get('status') || q.get('collection_status');
+    if (st === 'pending' || st === 'in_process') {
+      document.getElementById('fimT').textContent = 'Falta poco';
+      document.getElementById('fimP').textContent = 'Apenas se confirme el pago, abre la app CarVa: se activa sola.';
+    }
+  }
   document.querySelectorAll('#compra .plano').forEach(el => el.onclick = () => {
     document.querySelectorAll('#compra .plano').forEach(x => x.classList.remove('on'));
     el.classList.add('on'); plano = el.dataset.plano;
