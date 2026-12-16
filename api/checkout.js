@@ -3,7 +3,7 @@
 // O valor é decidido AQUI, no servidor; o que o navegador manda não muda o preço.
 const { codigoValido, limpar } = require("../lib/licenca");
 const { buscar } = require("../lib/banco");
-const { precoPara } = require("../lib/preco");
+const { precoPara, celularDeTeste, VALOR_TESTE } = require("../lib/preco");
 const { juntar } = require("../lib/pagamento");
 
 const BASE = () => process.env.SITE_URL || "https://www.carvaapp.site";
@@ -59,7 +59,8 @@ module.exports = async (req, res) => {
   if (!forma) return res.status(503).send("Pagamento ainda não está ligado.");
   try {
     const p = precoPara(await buscar(c));
-    const url = forma === "mp" ? await mercadoPago(c, plano, r, p[plano]) : await stripe(c, plano, r, p.usd[plano]);
+    const teste = celularDeTeste(c) && forma === "mp";
+    const url = forma === "mp" ? await mercadoPago(c, plano, r, teste ? VALOR_TESTE : p[plano]) : await stripe(c, plano, r, p.usd[plano]);
     res.status(200).json({ url });
   } catch (e) {
     console.error(e.message);

@@ -1,7 +1,7 @@
 // Aviso do Mercado Pago. Não confiamos no aviso: perguntamos ao Mercado Pago, com a nossa
 // chave, se o pagamento está mesmo aprovado, e só então liberamos.
 const { liberar, separar } = require("../lib/pagamento");
-const { PRECOS } = require("../lib/preco");
+const { PRECOS, celularDeTeste, VALOR_TESTE } = require("../lib/preco");
 
 module.exports = async (req, res) => {
   const corpo = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
     const p = await resp.json();
     if (p.status !== "approved") return res.status(200).send("ainda não aprovado");
     const { c, plano, r } = separar(p.external_reference);
-    const minimo = PRECOS[plano].especial / 100;
+    const minimo = (celularDeTeste(c) ? VALOR_TESTE : PRECOS[plano].especial) / 100;
     if (Number(p.transaction_amount) < minimo) return res.status(200).send("valor menor que o preço");
     const o = await liberar({ c, plano, r, id: "mp-" + id, valor: Math.round(p.transaction_amount * 100), moeda: "BRL", via: "mercadopago" });
     res.status(200).send(o);
