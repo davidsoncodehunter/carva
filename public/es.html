@@ -172,6 +172,8 @@
   .idiomas a{color:inherit;text-decoration:underline;margin:0 2px}
   .plano .selo{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;white-space:nowrap}
   .plano .de{display:block;color:var(--cinza);font-size:14px;min-height:18px}
+  .regras{margin:18px 0 0;padding:14px 16px;border:1px solid var(--linha);border-radius:14px;font-size:14px;color:#c9ccd3;text-align:left}
+  .regras b{color:#fff}.regras ul{margin:8px 0 0;padding-left:18px}.regras li{margin:4px 0}
   .oferta{margin:-8px 0 20px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--vermelho) 14%,#000);
     border:1px solid color-mix(in srgb,var(--vermelho) 45%,transparent);font-weight:700;text-align:center;line-height:1.4}
   .oferta b{color:#fff;font-variant-numeric:tabular-nums}
@@ -615,7 +617,7 @@
           <a class="btn" href="#baixar"><svg class="ico btn-ico"><use href="#i-gift"/></svg> Probar 3 días gratis</a>
           <a class="btn fantasma" href="#como">Cómo funciona</a>
         </div>
-        <p class="miudo">Sin registro. Sin tarjeta para probar.</p>
+        <p class="miudo">Exclusivo del sitio oficial · Sin registro · Sin tarjeta para probar</p>
       </div>
 
       <div class="painel" aria-hidden="true">
@@ -746,7 +748,8 @@
         <p class="oferta" id="oferta" style="display:none"></p>
         <button id="pagar" class="btn" disabled>Pago muy pronto</button>
         <div id="erro"></div>
-        <p class="dica">Cuando pagues, vuelve a la app: se desbloquea sola. La licencia es para este celular.</p>
+        <p class="dica">Cuando pagues, vuelve a la app: se desbloquea sola.</p>
+        <div class="regras"><b>Antes de pagar</b><ul><li>La licencia es solo para <b>este celular</b>.</li><li>Un celular nuevo, o restaurado de fábrica, necesita suscribirse de nuevo.</li><li>Borrar e instalar CarVa otra vez en el mismo celular no pierde la licencia.</li><li>Úsalo solo con el auto estacionado. En marcha, deja solo el sonido.</li></ul></div>
       </div>
       <div id="fim">
         <div class="ok">✓</div>
@@ -763,7 +766,9 @@
     <details><summary>¿Funciona inalámbrico?</summary><p>Sí, si tu auto tiene Android Auto inalámbrico o un adaptador. Con cable la imagen es más estable.</p></details>
     <details><summary>¿Puedo pasarlo a otra persona?</summary><p>La licencia es de este celular. Envía el enlace a tu amigo: recibe 3 días gratis para probar.</p></details>
     <details><summary>¿Gano algo recomendando?</summary><p>Sí. Cada amigo que compre con tu enlace o código te da <b>+1 mes gratis</b>, hasta 12 meses. Tu enlace está en la app.</p></details>
-    <details><summary>¿Es seguro mirar manejando?</summary><p>No mires mientras manejas. Úsalo con el auto estacionado o deja solo el sonido.</p></details>
+    <details><summary>¿Puedo mirar manejando?</summary><p>No. Mirar video manejando es peligroso y lo prohíbe la ley de tránsito. Úsalo solo con el auto estacionado. En marcha, deja solo el sonido. El uso es responsabilidad de quien va en el auto.</p></details>
+    <details><summary>¿Por qué no está en Play Store?</summary><p>Play Store no acepta apps de video para la pantalla del auto. Por eso CarVa se descarga directo de aquí, el sitio oficial.</p></details>
+    <details><summary>Cambié de celular. ¿Y ahora?</summary><p>La licencia queda en el celular donde se pagó. Un celular nuevo, o restaurado de fábrica, necesita suscribirse de nuevo. Borrar e instalar CarVa otra vez en el mismo celular no pierde la licencia.</p></details>
   </section>
 </main>
 
@@ -779,7 +784,7 @@
     if (d && d.open && !d.contains(e.target)) d.open = false;
   });
 </script>
-<footer>CarVa · YouTube es marca de Google. CarVa no está vinculado a Google ni a YouTube.<br>No mires videos mientras manejas.<br><span class="idiomas"><a href="/" onclick="localStorage.setItem('carva_idioma','pt')">Português</a> · <a href="/en" onclick="localStorage.setItem('carva_idioma','en')">English</a> · <a href="/es" onclick="localStorage.setItem('carva_idioma','es')">Español</a></span></footer>
+<footer>CarVa · YouTube es marca de Google. CarVa no está vinculado a Google ni a YouTube.<br>No mires videos mientras manejas. El uso es responsabilidad de quien maneja.<br><span class="idiomas"><a href="/" onclick="localStorage.setItem('carva_idioma','pt')">Português</a> · <a href="/en" onclick="localStorage.setItem('carva_idioma','en')">English</a> · <a href="/es" onclick="localStorage.setItem('carva_idioma','es')">Español</a></span></footer>
 
 <script>
   // Luzes da estrada passando (só enfeite).
