@@ -700,6 +700,7 @@
         </ol>
       </div>
       <p class="dica">3 days with everything unlocked · no sign-up · no card<br>For Android phones with Android Auto.</p>
+      <p class="dica" style="margin-top:10px">This is always the newest version<span id="versaoSite"></span>. <b>Already have CarVa?</b> Don't install over it: update from inside the app.</p>
     </div>
   </section>
 
@@ -762,7 +763,7 @@
         <label>Choose your plan</label>
         <div class="planos">
           <div class="plano on" data-plano="anual"><span class="selo">Most popular</span><small>1 year</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
-          <div class="plano" data-plano="vitalicia"><small>Lifetime</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>= 3 years, pay once</small></div>
+          <div class="plano" data-plano="vitalicia"><small>Lifetime</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>pay once, yours forever</small></div>
         </div>
         <p class="oferta" id="oferta" style="display:none"></p>
         <button id="pagar" class="btn" disabled>Payment coming soon</button>
@@ -786,6 +787,7 @@
     <details><summary>Can I give it to someone else?</summary><p>The license is for this phone. Send the link to your friend: they get 3 free days to try it.</p></details>
     <details><summary>Do I get anything for referring?</summary><p>Yes. Each friend who buys with your link or code gives you <b>+1 free month</b>, up to 12 months. Your link is in the app.</p></details>
     <details><summary>Can I watch while driving?</summary><p>No. Watching video while driving is dangerous and against traffic law. Use it only with the car parked. While moving, keep just the sound. Use is the responsibility of the people in the car.</p></details>
+    <details><summary>How do I update when a new version comes out?</summary><p>CarVa tells you. Tap <b>Update</b> and follow the same steps as the start, at home, on Wi-Fi. It takes about 2 minutes. Don't download it again from the site to install over it: that makes CarVa disappear from the car. The old version keeps working if you prefer to wait.</p></details>
     <details><summary>Why isn't it on the Play Store?</summary><p>The Play Store does not accept video apps for the car screen. That is why CarVa is downloaded straight from here, the official site.</p></details>
     <details><summary>I changed phones. Now what?</summary><p>The license stays on the phone it was paid on. A new phone, or a factory reset, needs a new subscription. Deleting and reinstalling CarVa on the same phone keeps the license.</p></details>
   </section>
@@ -925,6 +927,7 @@
     } catch (e) {}
   }
   let pgStripe = false, pgReal = false;
+  fetch('/versao.json').then(r => r.json()).then(v => { const e = document.getElementById('versaoSite'); if (e && v.nome) e.textContent = ' (' + v.nome + ')'; }).catch(() => {});
   carregarPreco(); campo.addEventListener('change', carregarPreco);
   if (campo.value) document.getElementById('fixo')?.remove();   // na página de pagamento, sem botão de baixar por cima
 
