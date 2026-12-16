@@ -887,7 +887,7 @@
     let v = campo.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
     campo.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
   });
-  fetch('/api/config').then(r => r.json()).then(cfg => {
+  fetch('/api/config?c=' + encodeURIComponent(campo.value || '')).then(r => r.json()).then(cfg => {
     pgStripe = cfg.stripe; pgReal = cfg.mp || cfg.stripe;
     carregarPreco();
     const b = document.getElementById('pagar');
