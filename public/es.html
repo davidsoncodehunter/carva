@@ -752,7 +752,6 @@
         <a class="btn" style="width:100%" href="#baixar"><svg class="ico btn-ico"><use href="#i-gift"/></svg> Empezar la prueba gratis</a>
       </div>
       <div id="compra" style="display:none">
-        <span class="aviso" id="avisoTeste" style="display:none">PRUEBA · no se cobra dinero</span>
         <label for="c">Código de tu celular <span style="font-weight:400">(la app lo completa cuando tocas Comprar)</span></label>
         <input id="c" maxlength="9" autocomplete="off" placeholder="ABCD-1234">
         <label for="r">¿Quién te recomendó? <span style="font-weight:400">(opcional · el código del amigo)</span></label>
@@ -933,10 +932,7 @@
     pgStripe = cfg.stripe; pgReal = cfg.stripe;
     carregarPreco();
     const b = document.getElementById('pagar');
-    if (pgReal) { b.disabled = false; b.textContent = 'Pagar'; return; }
-    if (!cfg.teste) return;
-    document.getElementById('avisoTeste').style.display = 'inline-block';
-    b.disabled = false; b.textContent = 'Pagar';
+    if (pgReal) { b.disabled = false; b.textContent = 'Pagar'; }
   }).catch(() => {});
   let plano = 'anual';
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
@@ -947,17 +943,11 @@
   document.getElementById('pagar').onclick = async (e) => {
     const erro = document.getElementById('erro'); erro.textContent = ''; e.target.disabled = true;
     try {
-      if (pgReal) {   // pagamento de verdade: abre o Mercado Pago (Brasil) ou o Stripe (fora)
-        const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({c: campo.value, plano, forma: 'stripe', r: document.getElementById('r').value})});
-        if (!r.ok) throw new Error(await r.text());
-        location.href = (await r.json()).url; return;
-      }
-      const r = await fetch('/api/pagar-teste', {method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({c: campo.value, plano, r: document.getElementById('r').value})});
+      // Só pagamento de verdade: Mercado Pago (Brasil) ou Stripe (fora).
+      const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({c: campo.value, plano, forma: 'stripe', r: document.getElementById('r').value})});
       if (!r.ok) throw new Error(await r.text());
-      document.getElementById('compra').style.display = 'none';
-      document.getElementById('fim').style.display = 'block';
+      location.href = (await r.json()).url;
     } catch (x) { erro.textContent = 'No funcionó. Inténtalo de nuevo.'; e.target.disabled = false; }
   };
 </script>
