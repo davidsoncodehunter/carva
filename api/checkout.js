@@ -19,6 +19,7 @@ async function mercadoPago(c, plano, r, centavos) {
       notification_url: BASE() + "/api/webhook-mp",
       back_urls: { success: BASE() + "/?pago=1", pending: BASE() + "/?pago=1", failure: BASE() + "/?c=" + c },
       auto_return: "approved",
+      statement_descriptor: "CARVA",
     }),
   });
   if (!resp.ok) throw new Error("mp " + resp.status + " " + (await resp.text()));
