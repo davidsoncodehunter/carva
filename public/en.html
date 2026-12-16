@@ -894,7 +894,7 @@
     if (pgReal) { b.disabled = false; b.textContent = 'Pay'; return; }
     if (!cfg.teste) return;
     document.getElementById('avisoTeste').style.display = 'inline-block';
-    b.disabled = false; b.textContent = 'Pay (test)';
+    b.disabled = false; b.textContent = 'Pay';
   }).catch(() => {});
   let plano = 'anual';
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
