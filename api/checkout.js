@@ -14,7 +14,9 @@ async function mercadoPago(c, plano, r, centavos) {
     method: "POST",
     headers: { Authorization: "Bearer " + process.env.MP_ACCESS_TOKEN, "Content-Type": "application/json" },
     body: JSON.stringify({
-      items: [{ title: NOME[plano], quantity: 1, currency_id: "BRL", unit_price: centavos / 100 }],
+      // Mais dados do produto = menos recusa "risco alto" no antifraude do Mercado Pago.
+      items: [{ id: "carva-" + plano, title: NOME[plano], description: "Licença do app CarVa para celular Android (" + (plano === "vitalicia" ? "para sempre" : "1 ano") + ")",
+        category_id: "virtual_goods", quantity: 1, currency_id: "BRL", unit_price: centavos / 100 }],
       external_reference: juntar(c, plano, r),
       notification_url: BASE() + "/api/webhook-mp",
       back_urls: { success: BASE() + "/?pago=1", pending: BASE() + "/?pago=1", failure: BASE() + "/?c=" + c },
