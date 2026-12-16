@@ -762,8 +762,8 @@
         <input id="r" maxlength="9" autocomplete="off" placeholder="ABCD-1234" style="width:100%;font:600 18px var(--corpo);letter-spacing:.1em;text-align:center;background:#000;border:2px solid var(--linha);border-radius:14px;color:#fff;padding:10px">
         <label>Escolha o plano</label>
         <div class="planos">
-          <div class="plano on" data-plano="anual"><span class="selo">Mais escolhido</span><small>1 ano</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
-          <div class="plano" data-plano="vitalicia"><small>Para sempre</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>paga uma vez, é seu para sempre</small></div>
+          <div class="plano" data-plano="anual"><small>1 ano</small><s class="de" id="deA"></s><strong id="pA">…</strong><small id="mesA">&nbsp;</small></div>
+          <div class="plano on" data-plano="vitalicia"><span class="selo">Mais escolhido</span><small>Para sempre</small><s class="de" id="deV"></s><strong id="pV">…</strong><small>paga uma vez, é seu para sempre</small></div>
         </div>
         <p class="oferta" id="oferta" style="display:none"></p>
         <button id="pagar" class="btn" disabled>Pagamento em breve</button>
@@ -941,7 +941,7 @@
     const b = document.getElementById('pagar');
     if (pgReal) { b.disabled = false; b.textContent = 'Pagar'; }
   }).catch(() => {});
-  let plano = 'anual';
+  let plano = 'vitalicia';   // vem marcado o Para sempre (Mais escolhido)
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
   if (q.get('pago')) {
     // Segundo caminho além do aviso do Mercado Pago: o site confere este pagamento
