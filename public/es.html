@@ -879,7 +879,8 @@
   const alvo = campo.value ? 'comprar' : (location.pathname.startsWith('/baixar') ? 'baixar' : location.hash.slice(1));
   if (alvo) addEventListener('load', () => setTimeout(() =>
     document.getElementById(alvo)?.scrollIntoView({behavior: 'instant', block: 'start'}), 50));
-  if (campo.value) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'block'; }
+  if (campo.value) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'block';
+    campo.readOnly = true; campo.style.opacity = '.75'; }   // veio do app: o código não se troca
   if (q.get('r')) localStorage.setItem('carva_r', q.get('r').toUpperCase());
   // Conta o clique no link de quem indicou (uma vez por navegador) e, na página de
   // pagamento, já marca quem indicou este celular.
