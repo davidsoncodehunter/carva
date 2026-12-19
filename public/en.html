@@ -332,6 +332,23 @@
   .vip .depois{display:block;margin:12px auto 0;background:none;border:0;color:#8a8d96;font:600 14px var(--corpo);cursor:pointer}
   @media (prefers-reduced-motion:reduce){.vip[open]{animation:none}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1149280364542304');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1149280364542304&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Lucide icons, ISC license --><symbol id="f-br" viewBox="0 0 24 24"><clipPath id="cb"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#cb)"><path fill="#009C3B" d="M0 0h24v24H0z"/><path fill="#FFDF00" d="M2.5 12 12 5.2 21.5 12 12 18.8z"/><circle fill="#002776" cx="12" cy="12" r="4.6"/></g></symbol><symbol id="f-us" viewBox="0 0 24 24"><clipPath id="cu"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#cu)"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#B22234" d="M0 0.00h24v1.85H0zM0 3.69h24v1.85H0zM0 7.38h24v1.85H0zM0 11.08h24v1.85H0zM0 14.77h24v1.85H0zM0 18.46h24v1.85H0zM0 22.15h24v1.85H0z"/><path fill="#3C3B6E" d="M0 0h11v12.9H0z"/></g></symbol><symbol id="f-es" viewBox="0 0 24 24"><clipPath id="ce"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#ce)"><path fill="#AA151B" d="M0 0h24v24H0z"/><path fill="#F1BF00" d="M0 6h24v12H0z"/></g></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><svg
@@ -949,6 +966,7 @@
     if (pgReal) { b.disabled = false; b.textContent = 'Pay'; }
   }).catch(() => {});
   let plano = 'vitalicia';   // vem marcado o Para sempre (Mais escolhido)
+  document.querySelectorAll('a[href="/CarVa.apk"]').forEach(el => el.addEventListener('click', () => { if (window.fbq) fbq('track', 'Lead'); }));
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
   if (q.get('pago')) {
     // Segundo caminho além do aviso do Mercado Pago: o site confere este pagamento
@@ -956,6 +974,11 @@
     const pid = q.get('payment_id') || q.get('collection_id');
     if (pid && pid !== 'null') fetch('/api/webhook-mp?type=payment&data.id=' + encodeURIComponent(pid)).catch(() => {});
     const st = q.get('status') || q.get('collection_status');
+    // Anúncio (Meta): conta a venda uma vez só, com o valor guardado na hora de pagar.
+    if (st === 'approved' && pid && localStorage.getItem('carva_compra') !== pid && window.fbq) {
+      localStorage.setItem('carva_compra', pid);
+      fbq('track', 'Purchase', {value: Number(localStorage.getItem('carva_valor')) || 0, currency: 'BRL'});
+    }
     if (st === 'pending' || st === 'in_process') {
       document.getElementById('fimT').textContent = 'Almost there';
       document.getElementById('fimP').textContent = 'As soon as the payment is confirmed, open the CarVa app: it unlocks by itself.';
@@ -967,6 +990,11 @@
   });
   document.getElementById('pagar').onclick = async (e) => {
     const erro = document.getElementById('erro'); erro.textContent = ''; e.target.disabled = true;
+    try {
+      const v = Number((document.getElementById(plano === 'vitalicia' ? 'pV' : 'pA').textContent.match(/[\d.,]+/) || ['0'])[0].replace(/\./g, '').replace(',', '.')) || 0;
+      localStorage.setItem('carva_valor', v);
+      if (window.fbq) fbq('track', 'InitiateCheckout', {value: v, currency: 'BRL'});
+    } catch (_) {}
     try {
       // Só pagamento de verdade: Mercado Pago (Brasil) ou Stripe (fora).
       const r = await fetch('/api/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'},
