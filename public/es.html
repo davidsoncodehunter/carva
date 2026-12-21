@@ -849,7 +849,7 @@ src="https://www.facebook.com/tr?id=1149280364542304&ev=PageView&noscript=1"
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   })();
 </script>
-<footer>CarVa · YouTube es marca de Google. CarVa no está vinculado a Google ni a YouTube.<br>No mires videos mientras manejas. El uso es responsabilidad de quien maneja.<br><span class="idiomas"><a href="/" onclick="localStorage.setItem('carva_idioma','pt')">Português</a> · <a href="/en" onclick="localStorage.setItem('carva_idioma','en')">English</a> · <a href="/es" onclick="localStorage.setItem('carva_idioma','es')">Español</a></span></footer>
+<footer>CarVa · YouTube es marca de Google. CarVa no está vinculado a Google ni a YouTube.<br>No mires videos mientras manejas. El uso es responsabilidad de quien maneja.<br><span id="versaoRodape" style="opacity:.7"></span><br><span class="idiomas"><a href="/" onclick="localStorage.setItem('carva_idioma','pt')">Português</a> · <a href="/en" onclick="localStorage.setItem('carva_idioma','en')">English</a> · <a href="/es" onclick="localStorage.setItem('carva_idioma','es')">Español</a></span></footer>
 
 <script>
   // Luzes da estrada passando (só enfeite).
@@ -951,7 +951,7 @@ src="https://www.facebook.com/tr?id=1149280364542304&ev=PageView&noscript=1"
     } catch (e) {}
   }
   let pgStripe = false, pgReal = false;
-  fetch('/versao.json').then(r => r.json()).then(v => { const e = document.getElementById('versaoSite'); if (e && v.nome) e.textContent = ' (' + v.nome + ')'; }).catch(() => {});
+  fetch('/versao.json').then(r => r.json()).then(v => { const e = document.getElementById('versaoSite'); if (e && v.codigo) e.textContent = ' (' + v.codigo + ')'; }).catch(() => {});
   carregarPreco(); campo.addEventListener('change', carregarPreco);
   if (campo.value) document.getElementById('fixo')?.remove();   // na página de pagamento, sem botão de baixar por cima
 
@@ -966,6 +966,11 @@ src="https://www.facebook.com/tr?id=1149280364542304&ev=PageView&noscript=1"
     if (pgReal) { b.disabled = false; b.textContent = 'Pagar'; }
   }).catch(() => {});
   let plano = 'vitalicia';   // vem marcado o Para sempre (Mais escolhido)
+  // Rodapé: versão do app que está para baixar (a mesma que o app mostra embaixo).
+  fetch('/versao.json?v=' + Date.now()).then(r => r.json()).then(v => {
+    const t = {pt: 'Versão do app: ', en: 'App version: ', es: 'Versión de la app: '}[document.documentElement.lang.slice(0, 2)] || 'Versão do app: ';
+    document.getElementById('versaoRodape').textContent = t + v.codigo;
+  }).catch(() => {});
   document.querySelectorAll('a[href="/CarVa.apk"]').forEach(el => el.addEventListener('click', () => { if (window.fbq) fbq('track', 'Lead'); }));
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
   if (q.get('pago')) {
