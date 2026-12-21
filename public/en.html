@@ -951,7 +951,7 @@ src="https://www.facebook.com/tr?id=1149280364542304&ev=PageView&noscript=1"
     } catch (e) {}
   }
   let pgStripe = false, pgReal = false;
-  fetch('/versao.json').then(r => r.json()).then(v => { const e = document.getElementById('versaoSite'); if (e && v.codigo) e.textContent = ' (' + v.codigo + ')'; }).catch(() => {});
+  fetch('/versao.json').then(r => r.json()).then(v => { const e = document.getElementById('versaoSite'); if (e && v.codigo) e.textContent = ' (' + v.nome + '.' + v.codigo + ')'; }).catch(() => {});
   carregarPreco(); campo.addEventListener('change', carregarPreco);
   if (campo.value) document.getElementById('fixo')?.remove();   // na página de pagamento, sem botão de baixar por cima
 
@@ -969,7 +969,7 @@ src="https://www.facebook.com/tr?id=1149280364542304&ev=PageView&noscript=1"
   // Rodapé: versão do app que está para baixar (a mesma que o app mostra embaixo).
   fetch('/versao.json?v=' + Date.now()).then(r => r.json()).then(v => {
     const t = {pt: 'Versão do app: ', en: 'App version: ', es: 'Versión de la app: '}[document.documentElement.lang.slice(0, 2)] || 'Versão do app: ';
-    document.getElementById('versaoRodape').textContent = t + v.codigo;
+    document.getElementById('versaoRodape').textContent = t + v.nome + '.' + v.codigo;
   }).catch(() => {});
   document.querySelectorAll('a[href="/CarVa.apk"]').forEach(el => el.addEventListener('click', () => { if (window.fbq) fbq('track', 'Lead'); }));
   if (q.get('pago')) { document.getElementById('vitrine').style.display = 'none'; document.getElementById('compra').style.display = 'none'; document.getElementById('fim').style.display = 'block'; }
